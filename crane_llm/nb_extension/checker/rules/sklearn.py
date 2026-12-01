@@ -155,8 +155,24 @@ def estimator_feature_names(site: Call) -> None:
         data_root, root = site.arg_root(0, "X"), site.receiver_root
         site.crash("ValueError", "The feature names should match those that were passed during fit.",
                    [data_root, root],
-                   text("checker.feature_names", data=data_root, columns=_listed(columns),
-                        model=root, expected=_listed(expected)) if data_root and root else "")
+                   _feature_names_detail(data_root, root, columns, expected) if data_root and root else "")
+
+
+def _feature_names_detail(data: str, model: str, columns: List[str], expected: List[str]) -> str:
+    """Name the columns that differ, as scikit-learn's own message does: the
+    columns both have are usually many and the same, so listing them hides the
+    one that matters."""
+
+    unseen = [c for c in columns if c not in set(expected)]
+    missing = [c for c in expected if c not in set(columns)]
+    parts = []
+    if unseen:
+        parts.append(text("checker.feature_names_unseen", data=data, model=model, columns=_listed(unseen)))
+    if missing:
+        parts.append(text("checker.feature_names_missing", data=data, model=model, columns=_listed(missing)))
+    if not parts:
+        parts.append(text("checker.feature_names_order", data=data, model=model))
+    return " ".join(parts)
 
 
 @rule(Call, "feature-count")

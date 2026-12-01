@@ -120,6 +120,10 @@ class _IsolatedSettings:
 
         self._saved = {name: os.environ.pop(name, None) for name in self._CLEARED}
         self._saved["CRANE_LLM_CONFIG"] = os.environ.get("CRANE_LLM_CONFIG")
+        # A developer's .env would otherwise be loaded on the first lookup inside
+        # the block and put the variables just cleared back.
+        self._dotenv_loaded = settings._DOTENV_LOADED
+        settings._DOTENV_LOADED = True
 
         self._dir = tempfile.mkdtemp()
         os.environ["CRANE_LLM_CONFIG"] = os.path.join(self._dir, "config.json")
@@ -131,6 +135,9 @@ class _IsolatedSettings:
         import os
         import shutil
 
+        from crane_llm.nb_extension import settings
+
+        settings._DOTENV_LOADED = self._dotenv_loaded
         for name, value in self._saved.items():
             if value is None:
                 os.environ.pop(name, None)
@@ -854,6 +861,30 @@ def test_builtin_checks_are_certain():
     # The crash is the first one, not a later one the walk can follow.
     finding = run_checks("d.update(b=2)\nd.update(undefined_x)\nundefined_y", namespace())
     assert (finding.snippet, finding.line) == ("undefined_x", 2), finding
+
+
+def test_feature_names_detail_names_the_columns_that_differ():
+    """The explanation names the columns that differ, not the many both have."""
+
+    try:
+        import pandas as pd
+        from sklearn.preprocessing import StandardScaler
+    except ImportError:
+        return
+    from crane_llm.nb_extension.checker import run_checks
+
+    train = pd.DataFrame({f"c{i}": [1.0, 2.0] for i in range(10)})
+    namespace = {
+        "scaler": StandardScaler().fit(train),
+        "added": train.assign(RushHour=[0, 1]),
+        "dropped": train.drop(columns=["c3"]),
+        "swapped": train[["c1", "c0"] + [f"c{i}" for i in range(2, 10)]],
+    }
+    details = {name: run_checks(f"scaler.transform({name})", dict(namespace)).detail
+               for name in ("added", "dropped", "swapped")}
+    assert details["added"] == "`added` has columns that `scaler` was not fitted on: RushHour.", details
+    assert details["dropped"] == "`dropped` lacks columns that `scaler` was fitted on: c3.", details
+    assert details["swapped"] == "`swapped` has the columns `scaler` was fitted on, but in another order.", details
 
 
 def test_builtin_checks_stop_at_unknown_code():
