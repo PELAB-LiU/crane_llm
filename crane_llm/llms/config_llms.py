@@ -4,7 +4,7 @@ class Config:
     def __init__(self):
 
         # crane-llm notebook 7 extension configurations ----
-        self.openai_llm_model = "gpt-5"
+        self.openai_llm_model = "gpt-5.5"
         self.max_output_tokens = 1024 # 2048
         self.system_prompt_crane_llm_enforcejson = """You are an automated crash predictor for ML notebooks.
 Given:

@@ -79,7 +79,7 @@ Fetching the models of OpenRouter...
 Model [1]:
 ```
 
-The model list is fetched live from the provider with your key, so it shows exactly what you can use: the installed models for Ollama, your plan's models for a ChatGPT sign-in. A few suggestions come first; a long list such as OpenRouter's can be searched by name. If the list cannot be fetched, the suggestions are shown and any name can still be typed. The default for OpenAI is `gpt-5`, the model of the paper's experiments.
+The model list is fetched live from the provider with your key, so it shows exactly what you can use: the installed models for Ollama, your plan's models for a ChatGPT sign-in. A few suggestions come first; a long list such as OpenRouter's can be searched by name. If the list cannot be fetched, the suggestions are shown and any name can still be typed. The default for OpenAI is `gpt-5.5`.
 
 Any answer can be given in advance, so this asks nothing:
 
@@ -120,7 +120,7 @@ Keep in mind:
 
 The first setting found wins:
 
-1. an explicit argument, such as `%%crane_llm gpt-5`
+1. an explicit argument, such as `%%crane_llm gpt-5.5`
 2. the `CRANE_LLM_API_KEY`, `CRANE_LLM_MODEL` and `CRANE_LLM_BASE_URL` environment variables
 3. the provider's own variables, `OPENAI_API_KEY` and `OPENAI_BASE_URL`
 4. `~/.crane_llm/config.json`, written by `setup()` or `set_api_key`
@@ -188,9 +188,9 @@ CRANE-LLM records the order cells actually ran in from the moment the kernel sta
 |---|---|---|---|
 | Use the LLM or only the built-in checker | *Use the LLM* switch | `--no-llm` turns it off | on |
 | Include runtime information | *Include runtime information* switch | `--no-runinfo` turns it off | on |
-| Model | settings, see [above](#where-settings-are-read-from) | a model name, such as `gpt-5-mini` | from settings |
+| Model | settings, see [above](#where-settings-are-read-from) | a model name, such as `gpt-5.4-mini` | from settings |
 
-In JupyterLab, the switches are in a panel that opens when you hover over the toolbar button, in the sidebar, and in the command palette. They are remembered across sessions. With the cell magic, a flag applies only to that one check, and flags combine: `%%crane_llm gpt-5-mini --no-runinfo`.
+In JupyterLab, the switches are in a panel that opens when you hover over the toolbar button, in the sidebar, and in the command palette. They are remembered across sessions. With the cell magic, a flag applies only to that one check, and flags combine: `%%crane_llm gpt-5.4-mini --no-runinfo`.
 
 - **Use the LLM.** Turned off, only the built-in checks run. Nothing is sent to any model and no API key is needed.
 - **Include runtime information.** Turned off, the model predicts from the code alone, and the built-in checks are skipped too, since they read the kernel state. Turning it off is also worth trying when a prompt is too large.

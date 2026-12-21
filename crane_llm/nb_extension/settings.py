@@ -4,7 +4,7 @@ Someone who installed the wheel has no repository and therefore no ``.env`` at
 a repository root, which is the only place the batch pipeline ever looked. This
 module defines one resolution order that works for both audiences:
 
-1. an explicit argument (``run_crane_llm(model=...)``, ``%%crane_llm gpt-5``)
+1. an explicit argument (``run_crane_llm(model=...)``, ``%%crane_llm gpt-5.5``)
 2. a ``CRANE_LLM_*`` environment variable
 3. the provider's own environment variable, e.g. ``OPENAI_API_KEY``
 4. the user configuration file, ``~/.crane_llm/config.json``

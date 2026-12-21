@@ -23,7 +23,7 @@ class CraneLLMMagics(Magics):
         ``--no-runinfo`` builds the prompt from the executed cells alone,
         ``--no-llm`` runs only the built-in checker and sends nothing, and
         anything else is taken as a model name for this check, for example
-        ``%%crane_llm gpt-5-mini``.
+        ``%%crane_llm gpt-5.4-mini``.
 
         As a line magic, ``%crane_llm guard on`` checks every cell with the
         built-in checker before it runs, and does not run a cell that would

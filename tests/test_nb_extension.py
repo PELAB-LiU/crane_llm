@@ -77,8 +77,8 @@ def test_runinfo_switch_selects_the_matching_system_prompt():
 
     from crane_llm.nb_extension.llm_client import default_client
 
-    with_runinfo = default_client(model="gpt-5", include_runinfo=True).system_prompt
-    without_runinfo = default_client(model="gpt-5", include_runinfo=False).system_prompt
+    with_runinfo = default_client(model="gpt-5.5", include_runinfo=True).system_prompt
+    without_runinfo = default_client(model="gpt-5.5", include_runinfo=False).system_prompt
 
     assert "runtime information" in with_runinfo
     assert "runtime information" not in without_runinfo
@@ -286,7 +286,7 @@ def test_base_url_selects_the_chat_completions_client():
         assert client.base_url == "https://openrouter.ai/api/v1"
         assert client.model == "anthropic/claude-sonnet-4.5"
         # An explicit argument still wins over the stored model.
-        assert llm_client.default_client(model="gpt-5-mini").model == "gpt-5-mini"
+        assert llm_client.default_client(model="gpt-5.4-mini").model == "gpt-5.4-mini"
 
 
 def test_local_endpoint_needs_no_key():
@@ -387,7 +387,7 @@ def test_extension_driving_cells_are_filtered():
 
     for source in (
         "%%crane_llm\nmodel.fit(x, y)",
-        "%%crane_llm gpt-5-mini --no-runinfo\nmodel.fit(x, y)",
+        "%%crane_llm gpt-5.4-mini --no-runinfo\nmodel.fit(x, y)",
         "%load_ext crane_llm",
         "%reload_ext crane_llm",
         "%crane_llm guard on",
@@ -1172,7 +1172,7 @@ def test_model_is_chosen_per_check():
             )
             return result.verdict.model
 
-        assert judge("gpt-5-mini") == "gpt-5-mini" and waiting == ["gpt-5-mini"]
+        assert judge("gpt-5.4-mini") == "gpt-5.4-mini" and waiting == ["gpt-5.4-mini"]
         assert judge(None) == "configured-model" and waiting == ["configured-model"]
 
 
@@ -1677,7 +1677,7 @@ def test_setup_switching_provider_clears_the_old_endpoint():
         crane_llm.setup("groq", api_key="gsk-1", model="qwen/qwen3-32b", test=False, output=lambda _: None)
         assert settings.resolve().base_url == "https://api.groq.com/openai/v1"
 
-        crane_llm.setup("openai", api_key="sk-2", model="gpt-5", test=False, output=lambda _: None)
+        crane_llm.setup("openai", api_key="sk-2", model="gpt-5.5", test=False, output=lambda _: None)
         resolved = settings.resolve()
         assert resolved.base_url is None
         assert resolved.api_key == "sk-2"
@@ -1689,13 +1689,13 @@ def test_setup_keeps_the_saved_key_on_enter():
     from crane_llm.nb_extension import setup_wizard
 
     with _IsolatedSettings() as settings:
-        setup_wizard.setup("openai", api_key="sk-saved", model="gpt-5", test=False, output=lambda _: None)
+        setup_wizard.setup("openai", api_key="sk-saved", model="gpt-5.5", test=False, output=lambda _: None)
         setup_wizard.setup(
-            "openai", model="gpt-5-mini", test=False,
+            "openai", model="gpt-5.4-mini", test=False,
             getpass=_scripted([""]), output=lambda _: None,
         )
         assert settings.resolve().api_key == "sk-saved"
-        assert settings.resolve().model == "gpt-5-mini"
+        assert settings.resolve().model == "gpt-5.4-mini"
 
 
 def test_setup_local_server_asks_for_no_key():
@@ -1756,7 +1756,7 @@ def test_setup_offers_the_saved_key_again_after_the_chatgpt_plan():
     from crane_llm.nb_extension import chatgpt_auth, setup_wizard
 
     with _IsolatedSettings() as settings:
-        setup_wizard.setup("openai", api_key="sk-saved", model="gpt-5", test=False, output=lambda _: None)
+        setup_wizard.setup("openai", api_key="sk-saved", model="gpt-5.5", test=False, output=lambda _: None)
 
         original = chatgpt_auth.is_logged_in
         chatgpt_auth.is_logged_in = lambda: True
@@ -1770,7 +1770,7 @@ def test_setup_offers_the_saved_key_again_after_the_chatgpt_plan():
 
         # Back to OpenAI: Enter keeps the key typed before the switch.
         keys = _scripted([""])
-        setup_wizard.setup("openai", model="gpt-5", test=False, getpass=keys, output=lambda _: None)
+        setup_wizard.setup("openai", model="gpt-5.5", test=False, getpass=keys, output=lambda _: None)
         assert "keep" in keys.asked[0].lower()
         assert settings.resolve().api_key == "sk-saved"
 
@@ -1969,7 +1969,7 @@ def test_chatgpt_sign_in_is_refused_on_hosted_notebooks():
                 raise AssertionError("expected the sign-in to be refused on Kaggle")
 
             shown = []
-            with _ListedModels(["gpt-5"]):
+            with _ListedModels(["gpt-5.5"]):
                 setup_wizard.setup(input=_scripted(["1", "", "n"]), getpass=_scripted(["sk-x"]), output=shown.append)
             assert not any("ChatGPT plan" in line for line in shown)
         finally:
@@ -2190,7 +2190,7 @@ def test_model_picker_falls_back_to_suggestions_and_typing():
 
         assert settings.read_config()["model"] == "my-finetune"
         listing = "\n".join(shown)
-        assert "HTTP 401" in listing and "gpt-5-mini" in listing
+        assert "HTTP 401" in listing and "gpt-5.4-mini" in listing
 
 
 def test_model_list_keeps_only_chat_models():

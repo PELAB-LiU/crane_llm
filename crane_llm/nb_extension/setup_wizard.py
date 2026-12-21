@@ -43,7 +43,7 @@ class Provider(NamedTuple):
 # what keeps the picker current.
 PROVIDERS: List[Provider] = [
     Provider("openai", "OpenAI (API key)", None,
-             ("gpt-5", "gpt-5.5", "gpt-5.4", "gpt-5.4-mini", "gpt-5-mini"), "required"),
+             ("gpt-5.5", "gpt-5.4", "gpt-5.4-mini"), "required"),
     Provider("chatgpt", "ChatGPT plan: Continue with ChatGPT (local JupyterLab only, experimental)", None,
              (), "none"),
     Provider("openrouter", "OpenRouter (Claude, Gemini, GPT, DeepSeek, ...)", "https://openrouter.ai/api/v1",
