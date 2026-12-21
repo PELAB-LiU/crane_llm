@@ -289,6 +289,21 @@ def test_base_url_selects_the_chat_completions_client():
         assert llm_client.default_client(model="gpt-5.4-mini").model == "gpt-5.4-mini"
 
 
+def test_responses_request_uses_an_effort_the_model_accepts():
+    """GPT-5.1 and later reject ``minimal``, the o-series rejects ``none``, and
+    other models take no reasoning parameter at all."""
+
+    from crane_llm.nb_extension.llm_client import OpenAILLMClient
+
+    def effort(model):
+        kwargs = OpenAILLMClient(model=model, system_prompt="s")._request_kwargs("p")
+        return kwargs.get("reasoning", {}).get("effort")
+
+    assert effort("gpt-5.5") == effort("gpt-5.4-mini") == "none"
+    assert effort("o4-mini") == "low"
+    assert effort("gpt-4o") is None
+
+
 def test_local_endpoint_needs_no_key():
     """A local inference server has no account, so a key must not be demanded."""
 

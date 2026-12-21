@@ -22,8 +22,17 @@ def _error(message: str, output: Optional[str] = "") -> RuntimeError:
     return RuntimeError(message)
 
 
-def _supports_reasoning(model: str) -> bool:
-    return model.startswith("gpt-5") or model.startswith(("o1", "o3", "o4"))
+def _reasoning_effort(model: str) -> Optional[str]:
+    """The lowest reasoning effort the model accepts, or None for a model that
+    takes no ``reasoning`` parameter. A crash verdict needs little reasoning,
+    and less is faster and cheaper. GPT-5.1 and later take ``none``; the
+    o-series starts at ``low``."""
+
+    if model.startswith("gpt-5"):
+        return "none"
+    if model.startswith(("o1", "o3", "o4")):
+        return "low"
+    return None
 
 
 def _supports_verbosity(model: str) -> bool:
@@ -106,8 +115,9 @@ class OpenAILLMClient(_BaseLLMClient):
 
         # These are specific to the reasoning models. Sending them to, say,
         # gpt-4o is an API error, and the model name is user-supplied.
-        if _supports_reasoning(self.model):
-            kwargs["reasoning"] = {"effort": "minimal"}
+        effort = _reasoning_effort(self.model)
+        if effort:
+            kwargs["reasoning"] = {"effort": effort}
         if _supports_verbosity(self.model):
             kwargs["text"] = {"verbosity": "low"}
 
