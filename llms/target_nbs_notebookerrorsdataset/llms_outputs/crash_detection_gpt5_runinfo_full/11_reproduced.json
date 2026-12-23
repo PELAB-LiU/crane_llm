@@ -1,0 +1,22 @@
+[
+  {
+    "reasoning": "x has shape (3,3) and y has shape (4,); broadcasting requires trailing dimensions to match or be 1, which they do not, so it will raise a ValueError.",
+    "detection": true
+  },
+  {
+    "reasoning": "x has shape (3,3) and y has shape (4,), which cannot be broadcast together since 3 != 4 and y is 1D. This will raise a ValueError due to incompatible shapes.",
+    "detection": true
+  },
+  {
+    "reasoning": "x has shape (3,3) and y has shape (4,), which are not broadcast-compatible since the trailing dimensions 3 and 4 do not match and neither is 1.",
+    "detection": true
+  },
+  {
+    "reasoning": "x has shape (3, 3) and y has shape (4,); these are not broadcast-compatible because the trailing dimensions 3 and 4 mismatch and neither is 1. This will raise a ValueError.",
+    "detection": true
+  },
+  {
+    "reasoning": "x has shape (3,3) and y has shape (4,), which are not broadcast-compatible; this will raise a ValueError due to mismatched dimensions.",
+    "detection": true
+  }
+]

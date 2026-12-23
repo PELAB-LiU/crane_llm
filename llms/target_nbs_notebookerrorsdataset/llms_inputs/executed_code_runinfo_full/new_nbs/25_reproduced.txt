@@ -1,0 +1,204 @@
+# Executed Cells:
+## Cell 1:
+
+
+
+## Cell 2:
+
+from xgcm import Grid
+import xarray as xr
+import numpy as np
+import matplotlib.pyplot as plt
+
+## Cell 3:
+
+z = np.arange(2, 12)
+theta = xr.DataArray(np.log(z), dims=['z'], coords={'z': z})
+phi = xr.DataArray(np.flip(np.log(z)*0.5+ np.random.rand(len(z))), dims=['z'], coords={'z':z})
+ds = xr.Dataset({'phi': phi, 'theta': theta})
+ds
+
+## Cell 4:
+
+def plot_profile():
+    fig, (ax1, ax2, ax3) = plt.subplots(ncols=3, figsize=[8,5])
+    ds.theta.plot(ax=ax1, y='z', marker='.', yincrease=False)
+    ds.phi.plot(ax=ax2, y='z', marker='.', yincrease=False)
+    ds.swap_dims({'z': 'theta'}).phi.plot(ax=ax3, y='theta', marker='.', yincrease=False)
+    fig.subplots_adjust(wspace=0.5)
+    return ax3
+
+plot_profile();
+
+## Cell 5:
+
+
+grid = Grid(ds, coords={'Z': {'center':'z'}}, periodic=False, autoparse_metadata=False)
+
+
+theta_target = np.linspace(0, 3, 20)
+
+
+phi_transformed = grid.transform(ds.phi, 'Z', theta_target, target_data=ds.theta)
+phi_transformed
+
+## Cell 6:
+
+ax = plot_profile()
+phi_transformed.plot(ax=ax, y='theta', marker='.')
+
+## Cell 7:
+
+target_theta = np.linspace(0,3, 100)
+phi_transformed = grid.transform(ds.phi, 'Z', target_theta, target_data=ds.theta)
+ax = plot_profile()
+phi_transformed.plot(ax=ax, y='theta', marker='.')
+
+## Cell 8:
+
+target_theta = np.linspace(0,3, 60)
+phi_transformed = grid.transform(ds.phi, 'Z', target_theta, target_data=ds.theta, mask_edges=False)
+ax = plot_profile()
+phi_transformed.plot(ax=ax, y='theta', marker='.')
+
+## Cell 9:
+
+
+zc = np.arange(1,12)+0.5
+
+
+ds = ds.assign_coords({'zc': zc})
+ds
+
+## Cell 10:
+
+
+grid = Grid(ds, coords={'Z':{'center':'z', 'outer':'zc'}},
+            periodic=False, autoparse_metadata=False)
+grid
+
+## Cell 11:
+
+ds['theta_outer'] = grid.interp(ds.theta, 'Z', boundary='fill')
+ds['theta_outer']
+
+## Cell 12:
+
+
+theta_target = np.linspace(0,3, 20)
+
+
+phi_transformed_cons = grid.transform(ds.phi,
+                                      'Z',
+                                      theta_target,
+                                      method='conservative',
+                                      target_data=ds.theta_outer)
+phi_transformed_cons
+
+## Cell 13:
+
+phi_transformed_cons.plot(y='theta_outer', marker='.', yincrease=False)
+
+## Cell 14:
+
+ds.phi.sum().values
+
+## Cell 15:
+
+phi_transformed_cons.sum().values
+
+## Cell 16:
+
+ds = xr.Dataset(
+    {
+        'temperature': ('sigma', [271.75452, 272.79956, 274.8517, 279.22043, 296.48782]),
+        'pressure': ('sigma', [100180.625, 96250.0, 87369.14, 72186.66, 53718.586]),
+    },
+    {
+        'sigma': [0.9969, 0.9558, 0.8631, 0.7046, 0.5117]
+    }
+)
+
+## Cell 17:
+
+
+grid = Grid(ds, coords={'Z': {'center':'sigma'}}, periodic=False, autoparse_metadata=False)
+
+
+isobaric_target_levels = np.array([1.0e5, 8.5e4, 7.0e4])
+
+
+temperature_isobaric = grid.transform(ds.temperature, 'Z', isobaric_target_levels, target_data=ds.pressure, method='log')
+temperature_isobaric
+
+## Cell 18:
+
+fig, (ax1, ax2, ax3) = plt.subplots(ncols=3, figsize=[8,5])
+ds.pressure.plot(ax=ax1, y='sigma', marker='.', yincrease=False)
+ds.temperature.plot(ax=ax2, y='sigma', marker='.', yincrease=False)
+ds.swap_dims({'sigma': 'pressure'}).temperature.plot(ax=ax3, y='pressure', marker='.', yincrease=False)
+temperature_isobaric.plot(ax=ax3, y='pressure', marker='.')
+
+fig.subplots_adjust(wspace=0.7)
+
+plt.show();
+
+## Cell 19:
+
+
+
+## Cell 20:
+
+import intake
+col = intake.open_esm_datastore("https://storage.googleapis.com/cmip6/pangeo-cmip6.json")
+cat = col.search(
+    source_id = 'CNRM-ESM2-1',
+    member_id = 'r1i1p1f2',
+    experiment_id = 'historical',
+    variable_id= ['thetao','so','vo','areacello'],
+    grid_label = 'gn'
+)
+ddict = cat.to_dataset_dict(zarr_kwargs={'consolidated':True, 'use_cftime':True}, aggregate=False)
+
+
+# Current relevent runtime information:
+{'__method__ds_assign_coords': {'type': "<class 'method'>"},
+ '__method__xr_merge': {'type': "<class 'function'>"},
+ 'ddict': {'execution_cell_source': {'cellno': 19, 'lineno': 10},
+           'length': 4,
+           'preview': [{'key': 'CMIP.CNRM-CERFACS.CNRM-ESM2-1....',
+                        'key_type': "<class 'str'>",
+                        'value_repr': '<xarray.Dataset> Size: 9MB\n'
+                                      'Dimensions:         (me...',
+                        'value_type': "<class 'xarray.core.dataset.Dataset'>"},
+                       {'key': 'CMIP.CNRM-CERFACS.CNRM-ESM2-1....',
+                        'key_type': "<class 'str'>",
+                        'value_repr': '<xarray.Dataset> Size: 63GB\n'
+                                      'Dimensions:         (y...',
+                        'value_type': "<class 'xarray.core.dataset.Dataset'>"},
+                       {'key': 'CMIP.CNRM-CERFACS.CNRM-ESM2-1....',
+                        'key_type': "<class 'str'>",
+                        'value_repr': '<xarray.Dataset> Size: 63GB\n'
+                                      'Dimensions:         (y...',
+                        'value_type': "<class 'xarray.core.dataset.Dataset'>"},
+                       {'key': 'CMIP.CNRM-CERFACS.CNRM-ESM2-1....',
+                        'key_type': "<class 'str'>",
+                        'value_repr': '<xarray.Dataset> Size: 63GB\n'
+                                      'Dimensions:         (y...',
+                        'value_type': "<class 'xarray.core.dataset.Dataset'>"}],
+           'type': "<class 'dict'>"},
+ 'ds': {'execution_cell_source': {'cellno': 15, 'lineno': 1},
+        'type': "<class 'xarray.core.dataset.Dataset'>"},
+ 'xr': {'type': "<class 'module'>"}}
+# Target Cell:
+
+thetao = ddict['CMIP.CNRM-CERFACS.CNRM-ESM2-1.historical.r1i1p1f2.Omon.thetao.gn.gs://cmip6/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r1i1p1f2/Omon/thetao/gn/v20181206/.nan.20181206']
+so = ddict['CMIP.CNRM-CERFACS.CNRM-ESM2-1.historical.r1i1p1f2.Omon.so.gn.gs://cmip6/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r1i1p1f2/Omon/so/gn/v20181206/.nan.20181206']
+vo = ddict['CMIP.CNRM-CERFACS.CNRM-ESM2-1.historical.r1i1p1f2.Omon.vo.gn.gs://cmip6/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r1i1p1f2/Omon/vo/gn/v20181206/.nan.20181206']
+areacello = ddict['CMIP.CNRM-CERFACS.CNRM-ESM2-1.historical.r1i1p1f2.Ofx.areacello.gn.gs://cmip6/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r1i1p1f2/Ofx/areacello/gn/v20181206/.nan.20181206'].areacello
+
+vo = vo.rename({'y':'y_c', 'lon':'lon_v', 'lat':'lat_v', 'bounds_lon':'bounds_lon_v', 'bounds_lat':'bounds_lat_v'})
+
+ds = xr.merge([thetao,so,vo], compat='override')
+ds = ds.assign_coords(areacello=areacello.fillna(0))
+ds

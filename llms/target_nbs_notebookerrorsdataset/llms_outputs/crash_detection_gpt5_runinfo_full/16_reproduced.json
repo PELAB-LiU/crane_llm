@@ -1,0 +1,22 @@
+[
+  {
+    "reasoning": "pandas Index objects are immutable; item assignment like ind[1] = 0 raises a TypeError. The previous cells created ind as a pd.Index.",
+    "detection": true
+  },
+  {
+    "reasoning": "pandas Index objects are immutable; item assignment like ind[1] = 0 raises a TypeError.",
+    "detection": true
+  },
+  {
+    "reasoning": "Pandas Index objects are immutable; item assignment like ind[1] = 0 raises a TypeError. Previous cells show ind is a pandas Index.",
+    "detection": true
+  },
+  {
+    "reasoning": "pandas Index objects are immutable; attempting item assignment like ind[1] = 0 raises a TypeError.",
+    "detection": true
+  },
+  {
+    "reasoning": "pandas Index objects are immutable; item assignment like ind[1] = 0 raises a TypeError.",
+    "detection": true
+  }
+]

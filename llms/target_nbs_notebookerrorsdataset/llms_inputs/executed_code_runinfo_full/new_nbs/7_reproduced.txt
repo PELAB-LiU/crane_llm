@@ -1,0 +1,153 @@
+# Executed Cells:
+## Cell 1:
+
+import numpy as np
+import pandas as pd
+import scipy.stats
+import sklearn.preprocessing
+import sklearn.model_selection
+import sklearn.neighbors
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+sns.set_style('whitegrid')
+sns.set_context('talk')
+
+## Cell 2:
+
+
+df = pd.read_csv('data/politi_des_reformatted.csv', index_col=0)
+
+## Cell 3:
+
+
+df = df.drop(columns=['conductivity', 'cathodic_slope',
+       'anodic_slope', 'cathodic_potential', 'anodic_potential',
+       'potential_window'])
+
+## Cell 4:
+
+
+dev_data, test_data = sklearn.model_selection.train_test_split(df, test_size=0.15, random_state=777)
+
+## Cell 5:
+
+dev_data['set'] = 'dev'
+test_data['set'] = 'test'
+all_data = pd.concat([dev_data, test_data])
+
+## Cell 6:
+
+all_data.sample(5)
+
+## Cell 7:
+
+mixtures = all_data.groupby(['QAS', 'HBD'])
+n_plotted = 0
+for components, mixture_df in mixtures:
+    fig, ax = plt.subplots()
+    sns.scatterplot(mixture_df, x='QAS_xf', y='solid', hue='set', ax=ax)
+    ax.set_title(' & '.join(components))
+    ax.set_ylim((-.1,2))
+    n_plotted += 1
+    if n_plotted == 10:
+        break
+
+## Cell 8:
+
+def dev_test_holdout_qas_compound(data: pd.DataFrame, test_qas_compound: str = 'Tetrapropylammonium Bromide'):
+    test_mask = data['QAS'] == test_qas_compound
+    return data[~test_mask], data[test_mask]
+
+## Cell 9:
+
+dev_data, test_data = dev_test_holdout_qas_compound(df)
+
+## Cell 10:
+
+
+def seperate_nominal_features(dataframe, target_name, nominal_features=[]):
+
+    y = dataframe[target_name].values.reshape(-1,1)
+
+
+    quantitative_features = [c for c in dataframe.columns if c not in nominal_features and c != target_name]
+
+
+    return {
+        'nominal_X': dataframe[nominal_features].values,
+        'quantitative_X': dataframe[quantitative_features].values,
+        'y': y
+    }
+
+## Cell 11:
+
+
+dev_data = seperate_nominal_features(dev_data, target_name='solid', nominal_features=['QAS', 'HBD'])
+test_data = seperate_nominal_features(test_data, target_name='solid', nominal_features=['QAS', 'HBD'])
+
+## Cell 12:
+
+
+encoder = sklearn.preprocessing.OneHotEncoder(sparse=False)
+encoder.fit(dev_data['nominal_X'])
+
+# Current relevent runtime information:
+{'__method__encoder_transform': {'type': "<class 'method'>"},
+ 'dev_data': {'execution_cell_source': {'cellno': 10, 'lineno': 2},
+              'length': 3,
+              'preview': [{'key': 'nominal_X',
+                           'key_type': "<class 'str'>",
+                           'value_repr': "array([['Choline Chloride', "
+                                         "'Ethylene Glycol'],\n"
+                                         '  ...',
+                           'value_type': "<class 'numpy.ndarray'>"},
+                          {'key': 'quantitative_X',
+                           'key_type': "<class 'str'>",
+                           'value_repr': 'array([[0.1 ],\n'
+                                         '       [0.2 ],\n'
+                                         '       [0.3 ],\n'
+                                         '     ...',
+                           'value_type': "<class 'numpy.ndarray'>"},
+                          {'key': 'y',
+                           'key_type': "<class 'str'>",
+                           'value_repr': 'array([[False],\n'
+                                         '       [False],\n'
+                                         '       [False],\n'
+                                         '  ...',
+                           'value_type': "<class 'numpy.ndarray'>"}],
+              'type': "<class 'dict'>"},
+ 'encoder': {'class_name': 'OneHotEncoder',
+             'execution_cell_source': {'cellno': 11, 'lineno': 2},
+             'fitted_attributes': {'n_features_in_': 2, 'n_outputs_': None},
+             'is_fitted': True,
+             'module': 'sklearn.preprocessing._encoders',
+             'type': "<class 'sklearn.preprocessing._encoders.OneHotEncoder'>"},
+ 'test_data': {'execution_cell_source': {'cellno': 10, 'lineno': 3},
+               'length': 3,
+               'preview': [{'key': 'nominal_X',
+                            'key_type': "<class 'str'>",
+                            'value_repr': "array([['Tetrapropylammonium "
+                                          "Bromide', 'Ethylene G...",
+                            'value_type': "<class 'numpy.ndarray'>"},
+                           {'key': 'quantitative_X',
+                            'key_type': "<class 'str'>",
+                            'value_repr': 'array([[0.1 ],\n'
+                                          '       [0.2 ],\n'
+                                          '       [0.3 ],\n'
+                                          '     ...',
+                            'value_type': "<class 'numpy.ndarray'>"},
+                           {'key': 'y',
+                            'key_type': "<class 'str'>",
+                            'value_repr': 'array([[ True],\n'
+                                          '       [ True],\n'
+                                          '       [ True],\n'
+                                          '  ...',
+                            'value_type': "<class 'numpy.ndarray'>"}],
+               'type': "<class 'dict'>"}}
+# Target Cell:
+
+
+
+dev_data['nominal_X'] = encoder.transform(dev_data['nominal_X'])
+test_data['nominal_X'] = encoder.transform(test_data['nominal_X'])

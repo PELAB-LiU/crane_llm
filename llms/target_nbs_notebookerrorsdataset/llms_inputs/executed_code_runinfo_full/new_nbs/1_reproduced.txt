@@ -1,0 +1,91 @@
+# Executed Cells:
+## Cell 1:
+
+from sklearn import model_selection
+from sklearn.model_selection import train_test_split
+from sklearn import datasets
+
+
+data = datasets.load_breast_cancer()
+X, y = data.data, data.target
+
+X_train, X_test, y_train, y_test =    train_test_split(X, y, test_size=0.3, random_state=1, stratify=y)
+
+
+
+
+
+print('Train/Test sizes:', y_train.shape[0], y_test.shape[0])
+
+## Cell 2:
+
+pip install orion
+
+## Cell 3:
+
+param_space =  {
+    'min_samples_split': 'uniform(2, 12, discrete=True)',
+    'min_impurity_decrease': 'uniform(0.0, 0.5)',
+    'max_depth': 'choices([6, 16, None])'
+}
+
+## Cell 4:
+
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.model_selection import cross_val_score
+
+def main(min_samples_split, min_impurity_decrease, max_depth):
+
+    classifier = DecisionTreeClassifier(
+        min_samples_split=min_samples_split,
+        min_impurity_decrease=min_impurity_decrease,
+        max_depth=max_depth,
+        random_state=123)
+
+    scores = cross_val_score(
+        estimator=classifier,
+        X=X_train,
+        y=y_train,
+        cv=10
+    )
+
+    return_val = [
+        {'name': 'neg_accuracy',
+         'type': 'objective',
+         'value': -scores.mean()}
+    ]
+
+
+    return return_val
+
+## Cell 5:
+
+from orion.client import build_experiment
+
+
+experiment = build_experiment(
+    name='tree-1',
+    space=param_space,
+    working_dir='./orion',
+    algorithms="random"
+)
+
+experiment.workon(main, max_trials=200)
+
+## Cell 6:
+
+fig = experiment.plot.regret()
+fig.show()
+
+# Current relevent runtime information:
+{'__method__experiment_plot': {'type': '<class '
+                                       "'orion.plotting.base.PlotAccessor'>"},
+ '__method__fig_show': {'type': "<class 'method'>"},
+ 'experiment': {'execution_cell_source': {'cellno': 5, 'lineno': 4},
+                'type': "<class 'orion.client.experiment.ExperimentClient'>"},
+ 'fig': {'execution_cell_source': {'cellno': 6, 'lineno': 1},
+         'type': "<class 'plotly.graph_objs._figure.Figure'>"}}
+# Target Cell:
+
+fig = experiment.plot.partial_dependencies()
+fig.show()

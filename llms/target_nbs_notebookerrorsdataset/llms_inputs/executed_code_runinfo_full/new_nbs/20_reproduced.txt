@@ -1,0 +1,202 @@
+# Executed Cells:
+## Cell 1:
+
+import numpy as np
+import pandas as pd
+
+
+rainfall = pd.read_csv('data/Seattle2014.csv')['PRCP'].values
+inches = rainfall / 254.0
+inches.shape
+
+## Cell 2:
+
+%matplotlib inline
+import matplotlib.pyplot as plt
+import seaborn; seaborn.set()
+
+## Cell 3:
+
+plt.hist(inches, 40);
+
+## Cell 4:
+
+x = np.array([1, 2, 3, 4, 5])
+
+## Cell 5:
+
+x < 3
+
+## Cell 6:
+
+x > 3
+
+## Cell 7:
+
+x <= 3
+
+## Cell 8:
+
+x >= 3
+
+## Cell 9:
+
+x != 3
+
+## Cell 10:
+
+x == 3
+
+## Cell 11:
+
+(2 * x) == (x ** 2)
+
+## Cell 12:
+
+rng = np.random.RandomState(0)
+x = rng.randint(10, size=(3, 4))
+x
+
+## Cell 13:
+
+x < 6
+
+## Cell 14:
+
+print(x)
+
+## Cell 15:
+
+
+np.count_nonzero(x < 6)
+
+## Cell 16:
+
+np.sum(x < 6)
+
+## Cell 17:
+
+
+np.sum(x < 6, axis=1)
+
+## Cell 18:
+
+
+np.any(x > 8)
+
+## Cell 19:
+
+
+np.any(x < 0)
+
+## Cell 20:
+
+
+np.all(x < 10)
+
+## Cell 21:
+
+
+np.all(x == 6)
+
+## Cell 22:
+
+
+np.all(x < 8, axis=1)
+
+## Cell 23:
+
+np.sum((inches > 0.5) & (inches < 1))
+
+## Cell 24:
+
+np.sum(~( (inches <= 0.5) | (inches >= 1) ))
+
+## Cell 25:
+
+print("Number days without rain:      ", np.sum(inches == 0))
+print("Number days with rain:         ", np.sum(inches != 0))
+print("Days with more than 0.5 inches:", np.sum(inches > 0.5))
+print("Rainy days with < 0.2 inches  :", np.sum((inches > 0) &
+                                                (inches < 0.2)))
+
+## Cell 26:
+
+x
+
+## Cell 27:
+
+x < 5
+
+## Cell 28:
+
+x[x < 5]
+
+## Cell 29:
+
+
+rainy = (inches > 0)
+
+
+days = np.arange(365)
+summer = (days > 172) & (days < 262)
+
+print("Median precip on rainy days in 2014 (inches):   ",
+      np.median(inches[rainy]))
+print("Median precip on summer days in 2014 (inches):  ",
+      np.median(inches[summer]))
+print("Maximum precip on summer days in 2014 (inches): ",
+      np.max(inches[summer]))
+print("Median precip on non-summer rainy days (inches):",
+      np.median(inches[rainy & ~summer]))
+
+## Cell 30:
+
+bool(42), bool(0)
+
+## Cell 31:
+
+bool(42 and 0)
+
+## Cell 32:
+
+bool(42 or 0)
+
+## Cell 33:
+
+bin(42)
+
+## Cell 34:
+
+bin(59)
+
+## Cell 35:
+
+bin(42 & 59)
+
+## Cell 36:
+
+bin(42 | 59)
+
+## Cell 37:
+
+A = np.array([1, 0, 1, 0, 1, 0], dtype=bool)
+B = np.array([1, 1, 1, 0, 1, 1], dtype=bool)
+A | B
+
+# Current relevent runtime information:
+{'A': {'dtype': 'bool',
+       'execution_cell_source': {'cellno': 36, 'lineno': 1},
+       'has_nan': False,
+       'shape': (6,),
+       'type': 'numpy.ndarray',
+       'value_info': {'unique_values': [False, True], 'value_type': 'binary'}},
+ 'B': {'dtype': 'bool',
+       'execution_cell_source': {'cellno': 36, 'lineno': 2},
+       'has_nan': False,
+       'shape': (6,),
+       'type': 'numpy.ndarray',
+       'value_info': {'unique_values': [False, True], 'value_type': 'binary'}}}
+# Target Cell:
+
+A or B

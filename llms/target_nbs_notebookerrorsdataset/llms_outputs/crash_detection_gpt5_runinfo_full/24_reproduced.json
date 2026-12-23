@@ -1,0 +1,22 @@
+[
+  {
+    "reasoning": "X contains raw tweet strings, but pad_sequences expects sequences of integers. No Tokenizer or index conversion is applied before padding, leading to a type error when calling pad_sequences on X_train/X_test.",
+    "detection": true
+  },
+  {
+    "reasoning": "X contains raw tweet strings, but pad_sequences expects sequences of integers; passing strings will raise a TypeError. Therefore the cell will crash before model building.",
+    "detection": true
+  },
+  {
+    "reasoning": "pad_sequences expects sequences of integers, but X contains raw tweet strings; Embedding also requires integer indices, so converting strings directly will raise a TypeError.",
+    "detection": true
+  },
+  {
+    "reasoning": "X contains raw tweet strings, but pad_sequences expects sequences of integers; no tokenization/indexing is performed before padding, so it will error on non-integer inputs.",
+    "detection": true
+  },
+  {
+    "reasoning": "pad_sequences expects sequences of integers, but X contains raw tweet strings; embedding also requires integer indices. This will raise a type/shape error when padding.",
+    "detection": true
+  }
+]

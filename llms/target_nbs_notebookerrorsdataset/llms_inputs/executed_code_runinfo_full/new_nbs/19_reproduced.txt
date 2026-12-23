@@ -1,0 +1,87 @@
+# Executed Cells:
+## Cell 1:
+
+%matplotlib inline
+import numpy as np
+
+import matplotlib.pyplot as plt
+
+import tensorflow as tf
+
+from keras import backend as K
+from keras.models import Sequential, Model
+from keras.layers import LSTM, Dense, SimpleRNN, Input, Embedding, TimeDistributed
+from keras.layers import concatenate
+from keras.losses import sparse_categorical_crossentropy, mean_squared_error
+
+## Cell 2:
+
+
+
+def rolling_window(a, window):
+    shape = a.shape[:-1] + (a.shape[-1] - window + 1, window)
+    strides = a.strides + (a.strides[-1],)
+    return np.lib.stride_tricks.as_strided(a, shape=shape, strides=strides)
+
+## Cell 3:
+
+X = np.arange(-10,10,0.1)
+X = np.cos(np.mean(rolling_window(X, 5), -1))
+
+print(X.shape)
+plt.plot(X)
+
+## Cell 4:
+
+def create_dataset(dataset, look_back=1):
+    dataX, dataY = [], []
+    for i in range(len(dataset)-look_back-1):
+        a = dataset[i:(i+look_back)]
+        dataX.append(a)
+        dataY.append(dataset[i + look_back])
+    return np.array(dataX), np.array(dataY)
+
+## Cell 5:
+
+train_size = int(X.shape[0]*0.67)
+test_size = X.shape[0] - train_size
+train = X[:train_size]
+test = X[train_size:]
+print(train_size, train.shape, test_size, test.shape)
+
+## Cell 6:
+
+look_back = 1
+trainX, trainY = create_dataset(train, look_back)
+testX, testY = create_dataset(test, look_back)
+
+print(trainX.shape, trainY.shape, testX.shape, testY.shape)
+
+## Cell 7:
+
+print(trainX[:10])
+print(trainY[:10])
+
+## Cell 8:
+
+np.reshape(trainX[:10], (trainX[:10].shape[0], 1, trainX[:10].shape[1])).shape
+
+## Cell 9:
+
+
+trainX = np.reshape(trainX, (trainX.shape[0], 1, trainX.shape[1]))
+testX = np.reshape(testX, (testX.shape[0], 1, testX.shape[1]))
+
+# Current relevent runtime information:
+{'Dense': {'type': "<class 'type'>"},
+ 'LSTM': {'type': "<class 'type'>"},
+ 'Sequential': {'type': "<class 'type'>"},
+ 'look_back': {'execution_cell_source': {'cellno': 5, 'lineno': 1},
+               'type': "<class 'int'>",
+               'value': 1}}
+# Target Cell:
+
+model = Sequential()
+model.add(LSTM(4, input_dim=look_back))
+model.add(Dense(1))
+model.compile(loss='mean_squared_error', optimizer='adam')

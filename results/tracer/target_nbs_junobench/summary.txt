@@ -1,0 +1,57 @@
+Cases replayed: 111, failed: 0
+Cases whose earlier cells all ran in this replay: 111/111 (100.0%)
+
+== What the fix changed (from the diff of the reproduced and fixed notebooks) ==
+Crashing cell unchanged: 32/111 (28.8%)
+Scored, the fix changed an earlier cell: 49
+  a cell that ran before the crash: 37
+  a cell that never ran, which assigns a name the crashing cell reads and comes before it or the fix says to execute: 14
+  NBspecific cases: 15, other cases: 34
+  never-run cells left out because they come after the crashing cell and the fix does not say to execute them: matplotlib_6, seaborn_4, tensorflow_2
+Not scored, the fix changed only the crashing cell or cells unrelated to it: 62
+Fix inserts new cells: 7 (a new cell cannot be reported)
+
+== Is a fixed cell among the cells the tracer reports? ==
+fix: fixed cell reported in 38/49 (77.6%) (through the history: 27, through the search for defining cells: 11)
+  where a fixed cell ran before the crash: 27/37 (73.0%); where a fixed cell never ran: 12/14 (85.7%)
+  in NBspecific cases: 13/15 (86.7%); in other cases: 25/34 (73.5%)
+  cells reported: median 1, mean 1.7, max 7; cells run before the crash: median 9, mean 9.3; no variable to trace: 5
+read: fixed cell reported in 38/49 (77.6%) (through the history: 27, through the search for defining cells: 11)
+  where a fixed cell ran before the crash: 27/37 (73.0%); where a fixed cell never ran: 12/14 (85.7%)
+  in NBspecific cases: 13/15 (86.7%); in other cases: 25/34 (73.5%)
+  cells reported: median 3, mean 3.0, max 7; cells run before the crash: median 9, mean 9.3
+checker: fixed cell reported in 14/17 (82.4%) (through the history: 2, through the search for defining cells: 12)
+  where a fixed cell ran before the crash: 2/6 (33.3%); where a fixed cell never ran: 12/13 (92.3%)
+  in NBspecific cases: 12/13 (92.3%); in other cases: 2/4 (50.0%)
+  cells reported: median 1, mean 1.4, max 4; cells run before the crash: median 3, mean 4.9; no variable to trace: 1
+  on the same 17 crashes, fixed cell reported with the variables of fix 15, read 15
+llm_gpt5: fixed cell reported in 24/40 (60.0%) (through the history: 12, through the search for defining cells: 12)
+  where a fixed cell ran before the crash: 12/29 (41.4%); where a fixed cell never ran: 12/13 (92.3%)
+  in NBspecific cases: 13/14 (92.9%); in other cases: 11/26 (42.3%)
+  cells reported: median 1, mean 1.6, max 5; cells run before the crash: median 8, mean 9.1; no variable to trace: 4
+  on the same 40 crashes, fixed cell reported with the variables of fix 31, read 31
+llm_gemini: fixed cell reported in 29/44 (65.9%) (through the history: 17, through the search for defining cells: 12)
+  where a fixed cell ran before the crash: 17/32 (53.1%); where a fixed cell never ran: 12/14 (85.7%)
+  in NBspecific cases: 13/15 (86.7%); in other cases: 16/29 (55.2%)
+  cells reported: median 2, mean 1.9, max 6; cells run before the crash: median 9, mean 9.4; no variable to trace: 1
+  on the same 44 crashes, fixed cell reported with the variables of fix 34, read 34
+llm_qwen: fixed cell reported in 21/32 (65.6%) (through the history: 10, through the search for defining cells: 11)
+  where a fixed cell ran before the crash: 10/21 (47.6%); where a fixed cell never ran: 11/13 (84.6%)
+  in NBspecific cases: 12/14 (85.7%); in other cases: 9/18 (50.0%)
+  cells reported: median 2, mean 1.9, max 6; cells run before the crash: median 6, mean 7.7
+  on the same 32 crashes, fixed cell reported with the variables of fix 25, read 25
+checker+llm_gpt5: fixed cell reported in 24/41 (58.5%) (through the history: 12, through the search for defining cells: 12)
+  where a fixed cell ran before the crash: 12/29 (41.4%); where a fixed cell never ran: 12/14 (85.7%)
+  in NBspecific cases: 13/15 (86.7%); in other cases: 11/26 (42.3%)
+  cells reported: median 1, mean 1.3, max 4; cells run before the crash: median 9, mean 9.1; no variable to trace: 5
+  on the same 41 crashes, fixed cell reported with the variables of fix 31, read 31
+checker+llm_gemini: fixed cell reported in 29/44 (65.9%) (through the history: 17, through the search for defining cells: 12)
+  where a fixed cell ran before the crash: 17/32 (53.1%); where a fixed cell never ran: 12/14 (85.7%)
+  in NBspecific cases: 13/15 (86.7%); in other cases: 16/29 (55.2%)
+  cells reported: median 2, mean 1.7, max 6; cells run before the crash: median 9, mean 9.4; no variable to trace: 2
+  on the same 44 crashes, fixed cell reported with the variables of fix 34, read 34
+checker+llm_qwen: fixed cell reported in 22/32 (68.8%) (through the history: 10, through the search for defining cells: 12)
+  where a fixed cell ran before the crash: 10/21 (47.6%); where a fixed cell never ran: 12/13 (92.3%)
+  in NBspecific cases: 13/14 (92.9%); in other cases: 9/18 (50.0%)
+  cells reported: median 2, mean 1.6, max 4; cells run before the crash: median 6, mean 7.7; no variable to trace: 1
+  on the same 32 crashes, fixed cell reported with the variables of fix 25, read 25

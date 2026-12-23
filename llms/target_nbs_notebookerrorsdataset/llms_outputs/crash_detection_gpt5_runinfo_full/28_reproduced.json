@@ -1,0 +1,22 @@
+[
+  {
+    "reasoning": "L is a graph Laplacian of a connected 3-regular graph with size 10, which is singular (has at least one zero eigenvalue), so np.linalg.inv(L) will raise a LinAlgError: Singular matrix.",
+    "detection": true
+  },
+  {
+    "reasoning": "L is a graph Laplacian, which is singular (has at least one zero eigenvalue), so np.linalg.inv(L) will raise a LinAlgError due to a non-invertible matrix.",
+    "detection": true
+  },
+  {
+    "reasoning": "L is the graph Laplacian of a connected regular graph, hence singular (has a zero eigenvalue), so its inverse does not exist and np.linalg.inv(L) will raise a LinAlgError (singular matrix).",
+    "detection": true
+  },
+  {
+    "reasoning": "L is the graph Laplacian of a connected regular graph, which is singular (has a zero eigenvalue), so its inverse does not exist and np.linalg.inv will raise a LinAlgError.",
+    "detection": true
+  },
+  {
+    "reasoning": "L is a graph Laplacian of a connected regular graph; it is singular with at least one zero eigenvalue, so np.linalg.inv(L) will raise a LinAlgError (singular matrix).",
+    "detection": true
+  }
+]

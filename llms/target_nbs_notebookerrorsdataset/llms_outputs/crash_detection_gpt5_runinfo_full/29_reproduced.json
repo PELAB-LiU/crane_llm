@@ -1,0 +1,22 @@
+[
+  {
+    "reasoning": "Likely to error: MyLightningModule uses self.tokenizer in on_validation_epoch_end but never sets it, causing AttributeError when validation runs during trainer.fit.",
+    "detection": true
+  },
+  {
+    "reasoning": "Likely to crash because MyLightningModule uses self.tokenizer in on_validation_epoch_end but never defines it; also batch dict keys may not match PyTorch DataLoader output from datasets without collator. Uncertain if on_validation_epoch_end is invoked, so not certain of crash.",
+    "detection": false
+  },
+  {
+    "reasoning": "on_validation_epoch_end uses self.tokenizer, which is never defined in MyLightningModule, causing an AttributeError during validation. Training runs validation by default, so fit will crash.",
+    "detection": true
+  },
+  {
+    "reasoning": "Likely crash: MyLightningModule uses self.tokenizer in on_validation_epoch_end but never defines it; also tries to batch_decode logits directly instead of generated ids. These cause AttributeError or shape/type errors during validation.",
+    "detection": true
+  },
+  {
+    "reasoning": "on_validation_epoch_end uses self.tokenizer but MyLightningModule never defines self.tokenizer; calling trainer.fit will trigger validation and raise AttributeError. Crash is certain.",
+    "detection": true
+  }
+]

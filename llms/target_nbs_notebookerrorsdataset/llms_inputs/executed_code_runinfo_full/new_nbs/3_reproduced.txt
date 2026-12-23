@@ -1,0 +1,60 @@
+# Executed Cells:
+## Cell 1:
+
+import librosa
+import librosa.display
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import os
+import keras
+from keras.models import Sequential
+from keras.layers import Dense, Dropout, Flatten
+from keras.layers import BatchNormalization
+from keras.layers import LSTM
+
+## Cell 2:
+
+num_mfccs = 20
+max_feature_length = 128
+
+train_data_path = "data/audio_train/train/"
+val_data_path = "data/audio_train/validation/"
+
+model_output_path = "data/models/mfcc/"
+
+## Cell 3:
+
+raw_audio, sample_rate = librosa.load("{}Applause/170eeda2.wav".format(train_data_path), sr=None)
+
+## Cell 4:
+
+raw_audio
+
+## Cell 5:
+
+raw_audio.shape
+
+## Cell 6:
+
+sample_rate
+
+# Current relevent runtime information:
+{'__method__librosa_display': {'type': "<class 'module'>"},
+ '__method__plt_figure': {'type': "<class 'function'>"},
+ '__method__plt_title': {'type': "<class 'function'>"},
+ 'librosa': {'type': "<class 'module'>"},
+ 'plt': {'type': "<class 'module'>"},
+ 'raw_audio': {'dtype': 'float32',
+               'has_nan': False,
+               'shape': (312228,),
+               'type': 'numpy.ndarray',
+               'value_info': {'value_range': (-0.2902527, 0.3463745),
+                              'value_type': 'continuous'},
+               'value_range': (-0.2902527, 0.3463745)},
+ 'sample_rate': {'type': "<class 'int'>", 'value': 44100}}
+# Target Cell:
+
+plt.figure(figsize=(10, 4))
+librosa.display.waveplot(raw_audio, sr=sample_rate)
+plt.title('RAW Audio')

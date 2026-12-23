@@ -1,0 +1,22 @@
+[
+  {
+    "reasoning": "A and B are NumPy boolean arrays; using Python's 'or' with arrays raises ValueError due to ambiguous truth value. Bitwise '|' should be used instead.",
+    "detection": true
+  },
+  {
+    "reasoning": "A and B are NumPy boolean arrays; Python's 'or' expects scalars and will raise a ValueError due to ambiguous truth value for arrays.",
+    "detection": true
+  },
+  {
+    "reasoning": "Using Python's 'or' with NumPy arrays raises a ValueError due to ambiguous truth value; elementwise logical OR requires 'A | B' or np.logical_or(A, B).",
+    "detection": true
+  },
+  {
+    "reasoning": "A and B are NumPy boolean arrays; using Python's 'or' with arrays raises a ValueError due to ambiguous truth value. '|' should be used instead.",
+    "detection": true
+  },
+  {
+    "reasoning": "A and B are NumPy boolean arrays; using Python's 'or' with arrays raises a ValueError due to ambiguous truth value.",
+    "detection": true
+  }
+]

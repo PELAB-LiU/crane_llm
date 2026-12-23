@@ -1,0 +1,38 @@
+# Executed Cells:
+## Cell 1:
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+%matplotlib inline
+
+## Cell 2:
+
+from urllib.request import Request, urlopen
+from bs4 import BeautifulSoup
+
+def getHTMLContent(link):
+    html = urlopen(link)
+    soup = BeautifulSoup(html, 'html.parser')
+    return soup
+
+## Cell 3:
+
+req = Request('https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list', headers={'User-Agent': 'Mozilla/5.0'})
+webpage = urlopen(req).read()
+
+soup = BeautifulSoup(webpage, 'lxml')
+
+content_list = soup.find_all('span')[7:-4]
+
+# Current relevent runtime information:
+{'__method__pd_DataFrame': {'type': "<class 'type'>"},
+ 'content_list': {'execution_cell_source': {'cellno': 2, 'lineno': 6},
+                  'length': 983,
+                  'type': "<class 'list'>"},
+ 'pd': {'type': "<class 'module'>"}}
+# Target Cell:
+
+
+df_cats = pd.DataFrame(content_list)

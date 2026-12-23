@@ -1,0 +1,285 @@
+# Executed Cells:
+## Cell 1:
+
+%matplotlib inline
+import numpy as np
+
+import matplotlib.pyplot as plt
+
+import torch
+from torch.autograd import Variable
+import torch.nn as nn
+
+## Cell 2:
+
+X = np.arange(-10,10,0.1)
+X.shape
+
+## Cell 3:
+
+
+
+def rolling_window(a, window):
+    shape = a.shape[:-1] + (a.shape[-1] - window + 1, window)
+    strides = a.strides + (a.strides[-1],)
+    return np.lib.stride_tricks.as_strided(a, shape=shape, strides=strides)
+
+## Cell 4:
+
+rolling_window(X[:5], 2)
+
+## Cell 5:
+
+X = np.arange(-10,10,0.1)
+X = np.cos(np.mean(rolling_window(X, 5), -1))
+
+print(X.shape)
+
+## Cell 6:
+
+plt.plot(X)
+
+## Cell 7:
+
+class RNN(nn.Module):
+    def __init__(self, input_size, hidden_size, output_size):
+        super(RNN, self).__init__()
+        self.hidden_size = hidden_size
+        self.i2h = nn.Linear(input_size+hidden_size, hidden_size)
+        self.h2o = nn.Linear(input_size+hidden_size, output_size)
+        self.tanh = nn.Tanh()
+
+    def forward(self, x, h):
+        inp = torch.cat((x,h), 1)
+        hidden = self.tanh(self.i2h(inp))
+        output = self.h2o(inp)
+        return hidden, output
+
+
+    def get_output(self, X):
+        time_steps = X.size(0)
+        batch_size = X.size(1)
+        hidden = Variable(torch.zeros(batch_size, self.hidden_size))
+        if torch.cuda.is_available() and X.is_cuda:
+            hidden = hidden.cuda()
+        outputs = []
+        hiddens = []
+        for t in range(time_steps):
+            hidden, output = self.forward(X[t], hidden)
+            outputs.append(output)
+            hiddens.append(hidden)
+        return torch.cat(hiddens, 1), torch.cat(outputs, 1)
+
+
+
+def get_variable_from_np(X):
+    return Variable(torch.from_numpy(X)).float()
+
+
+def get_training_data(X, batch_size=10, look_ahead=1):
+
+    inputs = []
+    targets = []
+    time_steps = X.shape[0]
+    for i in range(0, time_steps-batch_size-look_ahead):
+        inp = X[i:i+batch_size, np.newaxis, np.newaxis]
+        inputs.append(get_variable_from_np(inp))
+        target = X[i+look_ahead:i+batch_size+look_ahead, np.newaxis, np.newaxis]
+        targets.append(get_variable_from_np(target))
+
+    return torch.cat(inputs, 1), torch.cat(targets, 1)
+
+## Cell 8:
+
+print(torch.cat([get_variable_from_np(X[i:i+5, np.newaxis, np.newaxis]) for i in range(X.shape[0]-5-1)], 1).size())
+print(torch.cat([get_variable_from_np(X[i:i+5, np.newaxis, np.newaxis]) for i in range(1, X.shape[0]-5)], 1).size())
+
+## Cell 9:
+
+inputs, targets = get_training_data(X, batch_size=5)
+inputs.size(), targets.size()
+
+## Cell 10:
+
+inputs, targets = get_training_data(X, batch_size=3)
+inputs.size(), targets.size()
+
+## Cell 11:
+
+rnn = RNN(30, 20, 1)
+
+## Cell 12:
+
+criterion = nn.MSELoss()
+batch_size = 10
+TIMESTEPS = 5
+
+batch = Variable(torch.randn(batch_size, 30))
+hidden = Variable(torch.randn(batch_size, 20))
+target = Variable(torch.randn(batch_size, 1))
+
+loss = 0
+for t in range(TIMESTEPS):
+    hidden, output = rnn(batch, hidden)
+    loss += criterion(output, target)
+
+loss.backward()
+
+## Cell 13:
+
+rnn = RNN(30, 20, 1)
+
+## Cell 14:
+
+criterion = nn.MSELoss()
+batch_size = 10
+TIMESTEPS = 5
+
+batch = Variable(torch.randn(batch_size, 30))
+hidden = Variable(torch.randn(batch_size, 20))
+target = Variable(torch.randn(batch_size, 1))
+
+loss = 0
+for t in range(TIMESTEPS):
+    hidden, output = rnn(batch, hidden)
+    loss += criterion(output, target)
+
+loss.backward()
+
+## Cell 15:
+
+rnn = RNN(1,3,1)
+
+## Cell 16:
+
+criterion = nn.MSELoss()
+
+optimizer = torch.optim.Adadelta(rnn.parameters())
+
+## Cell 17:
+
+X[:, np.newaxis, np.newaxis].shape
+
+## Cell 18:
+
+batch = get_variable_from_np(X[:, np.newaxis, np.newaxis])
+
+## Cell 19:
+
+batch.is_cuda
+
+## Cell 20:
+
+batch = get_variable_from_np(X[:, np.newaxis, np.newaxis])
+hiddens, outputs = rnn.get_output(batch)
+
+## Cell 21:
+
+outputs.size()
+
+## Cell 22:
+
+target = get_variable_from_np(X[np.newaxis, :])
+target.size()
+
+## Cell 23:
+
+torch.cat([get_variable_from_np(X[i:i+10, np.newaxis, np.newaxis]) for i in range(5)], 1).size()
+
+## Cell 24:
+
+torch.cat([get_variable_from_np(X[i:i+10, np.newaxis, np.newaxis]) for i in range(5)], 1).size()
+
+## Cell 25:
+
+rnn = RNN(1,3,1)
+if torch.cuda.is_available():
+    rnn = rnn.cuda()
+criterion = nn.MSELoss()
+optimizer = torch.optim.SGD(rnn.parameters(), lr=0.001, momentum=0.9)
+
+
+# Current relevent runtime information:
+{'X': {'dtype': 'float64',
+       'execution_cell_source': {'cellno': 4, 'lineno': 2},
+       'has_nan': False,
+       'shape': (196,),
+       'type': 'numpy.ndarray',
+       'value_info': {'value_range': (-0.9996930420352065, 1.0),
+                      'value_type': 'continuous'},
+       'value_range': (-0.9996930420352065, 1.0)},
+ '__method__X_shape': {'length': 1, 'type': "<class 'tuple'>"},
+ '__method__inputs_cuda': {'type': "<class 'builtin_function_or_method'>"},
+ '__method__inputs_size': {'type': "<class 'builtin_function_or_method'>"},
+ '__method__loss_backward': {'type': "<class 'method'>"},
+ '__method__loss_data': {'device': 'cpu',
+                         'dtype': 'torch.float32',
+                         'has_nan': False,
+                         'requires_grad': False,
+                         'shape': (),
+                         'type': "<class 'torch.Tensor'>"},
+ '__method__optimizer_step': {'type': "<class 'method'>"},
+ '__method__optimizer_zero_grad': {'type': "<class 'method'>"},
+ '__method__rnn_get_output': {'type': "<class 'method'>"},
+ '__method__targets_cuda': {'type': "<class 'builtin_function_or_method'>"},
+ '__method__targets_size': {'type': "<class 'builtin_function_or_method'>"},
+ '__method__torch_cuda': {'type': "<class 'module'>"},
+ 'criterion': {'execution_cell_source': {'cellno': 24, 'lineno': 4},
+               'type': "<class 'torch.nn.modules.loss.MSELoss'>"},
+ 'get_training_data': {'execution_cell_source': {'cellno': 6, 'lineno': 36},
+                       'type': "<class 'function'>"},
+ 'inputs': {'device': 'cpu',
+            'dtype': 'torch.float32',
+            'execution_cell_source': {'cellno': 6, 'lineno': 38},
+            'has_nan': False,
+            'requires_grad': False,
+            'shape': (3, 192, 1),
+            'type': "<class 'torch.Tensor'>"},
+ 'loss': {'device': 'cpu',
+          'dtype': 'torch.float32',
+          'execution_cell_source': {'cellno': 13, 'lineno': 9},
+          'has_nan': False,
+          'requires_grad': True,
+          'shape': (),
+          'type': "<class 'torch.Tensor'>"},
+ 'optimizer': {'execution_cell_source': {'cellno': 24, 'lineno': 5},
+               'type': "<class 'torch.optim.sgd.SGD'>"},
+ 'outputs': {'device': 'cpu',
+             'dtype': 'torch.float32',
+             'execution_cell_source': {'cellno': 6, 'lineno': 22},
+             'has_nan': False,
+             'requires_grad': True,
+             'shape': (1, 196),
+             'type': "<class 'torch.Tensor'>"},
+ 'rnn': {'execution_cell_source': {'cellno': 24, 'lineno': 3},
+         'type': "<class '__main__.RNN'>"},
+ 'targets': {'device': 'cpu',
+             'dtype': 'torch.float32',
+             'execution_cell_source': {'cellno': 6, 'lineno': 39},
+             'has_nan': False,
+             'requires_grad': False,
+             'shape': (3, 192, 1),
+             'type': "<class 'torch.Tensor'>"},
+ 'torch': {'type': "<class 'module'>"}}
+# Target Cell:
+
+batch_size = 1
+TIMESTEPS = X.shape[0]
+epochs = 10000
+print_every = 1000
+inputs, targets = get_training_data(X, batch_size=100)
+if torch.cuda.is_available() and rnn.is_cuda:
+    inputs = inputs.cuda()
+    targets = targets.cuda()
+print(inputs.size(), targets.size())
+losses = []
+
+for i in range(epochs):
+    optimizer.zero_grad()
+    hiddens, outputs = rnn.get_output(inputs)
+    loss = criterion(outputs, targets)
+    loss.backward()
+    optimizer.step()
+    losses.append(loss.data[0])
+    if (i+1) % print_every == 0:
+        print("Loss at epoch [%s]: %.3f" % (i, loss.data[0]))

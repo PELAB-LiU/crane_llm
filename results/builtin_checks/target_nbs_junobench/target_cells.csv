@@ -1,0 +1,223 @@
+role,code_cell_id,checked,check_seconds,flagged,run_seconds,run_error,lib,case,version,instance,finding_rule,finding_exception,finding_message,finding_line,finding_snippet,finding_variables,finding_detail,crashes,crash_exception,crash_line,prior_errors
+target,34,True,0.00037996299943188205,True,,,NBspecific,NBspecific_1,reproduced,NBspecific_1_reproduced,undefined-name,NameError,name 'tf_idf' is not defined,1.0,tf_idf,['tf_idf'],,True,NameError,1.0,0
+target,34,True,0.0010436509983264841,False,,,NBspecific,NBspecific_1,fixed,NBspecific_1_fixed,,,,,,,,False,,,0
+target,73,True,0.00246255099773407,False,,,NBspecific,NBspecific_10,reproduced,NBspecific_10_reproduced,,,,,,,,True,IndexError,4.0,0
+target,73,True,0.002887034999730531,False,,,NBspecific,NBspecific_10,fixed,NBspecific_10_fixed,,,,,,,,False,,,0
+target,19,True,0.0005973309998807963,True,,,NBspecific,NBspecific_11,reproduced,NBspecific_11_reproduced,array-dimensions,TypeError,"Invalid shape (3, 224, 224) for image data",1.0,plt.imshow(adv),['adv'],,True,TypeError,1.0,0
+target,19,True,0.0013972969973110594,False,,,NBspecific,NBspecific_11,fixed,NBspecific_11_fixed,,,,,,,,False,,,0
+target,7,True,0.0010810149979079142,True,,,NBspecific,NBspecific_12,reproduced,NBspecific_12_reproduced,undefined-name,NameError,name 'plt' is not defined,1.0,plt,['plt'],,True,NameError,1.0,0
+target,7,True,0.0026044070000352804,False,,,NBspecific,NBspecific_12,fixed,NBspecific_12_fixed,,,,,,,,False,,,0
+target,28,True,0.0020743890017911326,True,,,NBspecific,NBspecific_13,reproduced,NBspecific_13_reproduced,undefined-name,NameError,name 'X' is not defined,3.0,X,['X'],Nothing that runs before this line can define `X`.,True,NameError,3.0,0
+target,28,True,0.001623297001060564,False,,,NBspecific,NBspecific_13,fixed,NBspecific_13_fixed,,,,,,,,False,,,0
+target,5,True,0.0026135940024687443,True,,,NBspecific,NBspecific_14,reproduced,NBspecific_14_reproduced,undefined-name,NameError,name 'train_data' is not defined,3.0,train_data,['train_data'],Nothing that runs before this line can define `train_data`.,True,NameError,3.0,0
+target,5,True,0.002782797000691062,False,,,NBspecific,NBspecific_14,fixed,NBspecific_14_fixed,,,,,,,,False,,,0
+target,17,True,0.0008073099998000544,True,,,NBspecific,NBspecific_15,reproduced,NBspecific_15_reproduced,undefined-name,NameError,name 'src_images' is not defined,3.0,src_images,['src_images'],,True,NameError,3.0,0
+target,17,True,0.0024702540031285025,False,,,NBspecific,NBspecific_15,fixed,NBspecific_15_fixed,,,,,,,,False,,,0
+target,5,True,0.00021167399972910061,True,,,NBspecific,NBspecific_16,reproduced,NBspecific_16_reproduced,undefined-name,NameError,name 'skin_df' is not defined,1.0,skin_df,['skin_df'],,True,NameError,1.0,0
+target,5,True,0.0006481790005636867,False,,,NBspecific,NBspecific_16,fixed,NBspecific_16_fixed,,,,,,,,False,,,0
+target,35,True,0.0011721939990820829,True,,,NBspecific,NBspecific_17,reproduced,NBspecific_17_reproduced,undefined-name,NameError,name 'X' is not defined,3.0,X,['X'],,True,NameError,3.0,0
+target,35,True,0.004984825998690212,False,,,NBspecific,NBspecific_17,fixed,NBspecific_17_fixed,,,,,,,,False,,,0
+target,27,True,0.00031354400198324583,True,,,NBspecific,NBspecific_18,reproduced,NBspecific_18_reproduced,undefined-name,NameError,name 'y_pred' is not defined,2.0,y_pred,['y_pred'],,True,NameError,2.0,0
+target,27,True,0.0005653269981849007,False,,,NBspecific,NBspecific_18,fixed,NBspecific_18_fixed,,,,,,,,False,,,0
+target,7,True,0.017047702996933367,True,,,NBspecific,NBspecific_19,reproduced,NBspecific_19_reproduced,undefined-name,NameError,name 'torch' is not defined,1.0,torch,['torch'],,True,NameError,1.0,0
+target,7,True,0.0014118430008238647,False,,,NBspecific,NBspecific_19,fixed,NBspecific_19_fixed,,,,,,,,False,,,0
+target,20,True,0.007150878001993988,True,,,NBspecific,NBspecific_2,reproduced,NBspecific_2_reproduced,undefined-name,NameError,name 'X_train' is not defined,5.0,X_train,['X_train'],Nothing that runs before this line can define `X_train`.,True,NameError,5.0,0
+target,20,True,0.002289625001139939,False,,,NBspecific,NBspecific_2,fixed,NBspecific_2_fixed,,,,,,,,False,,,0
+target,13,True,0.00029061900204396807,True,,,NBspecific,NBspecific_20,reproduced,NBspecific_20_reproduced,undefined-name,NameError,name 'multiplicative_model' is not defined,1.0,multiplicative_model,['multiplicative_model'],,True,NameError,1.0,0
+target,13,True,0.000485009000840364,False,,,NBspecific,NBspecific_20,fixed,NBspecific_20_fixed,,,,,,,,False,,,0
+target,11,True,0.0031289559992728755,False,,,NBspecific,NBspecific_3,reproduced,NBspecific_3_reproduced,,,,,,,,True,ValueError,6.0,0
+target,11,True,0.0029432980009005405,False,,,NBspecific,NBspecific_3,fixed,NBspecific_3_fixed,,,,,,,,False,,,0
+target,5,True,0.018388192002021242,True,,,NBspecific,NBspecific_4,reproduced,NBspecific_4_reproduced,undefined-name,NameError,name 'sns' is not defined,1.0,sns,['sns'],,True,NameError,1.0,0
+target,5,True,0.001690558001428144,False,,,NBspecific,NBspecific_4,fixed,NBspecific_4_fixed,,,,,,,,False,,,0
+target,14,True,0.0008661350002512336,True,,,NBspecific,NBspecific_5,reproduced,NBspecific_5_reproduced,missing-column,KeyError,['num_outbound_cmds'] not found in axis,3.0,"df.drop(columns='num_outbound_cmds', inplace=True)",['df'],"`df` has columns: duration, protocol_type, service, flag, src_bytes, dst_bytes, land, wrong_fragment, urgent, hot, num_failed_logins, logged_in, ....",True,KeyError,3.0,0
+target,14,True,0.0008563000010326505,False,,,NBspecific,NBspecific_5,fixed,NBspecific_5_fixed,,,,,,,,False,,,0
+target,18,True,0.0004706109975813888,True,,,NBspecific,NBspecific_6,reproduced,NBspecific_6_reproduced,undefined-name,NameError,name 'history' is not defined,1.0,history,['history'],,True,NameError,1.0,0
+target,18,True,0.003869449999911012,False,,,NBspecific,NBspecific_6,fixed,NBspecific_6_fixed,,,,,,,,False,,,0
+target,29,True,0.0010298329980287235,False,,,NBspecific,NBspecific_7,reproduced,NBspecific_7_reproduced,,,,,,,,True,KeyError,1.0,0
+target,29,True,0.0008510650004609488,False,,,NBspecific,NBspecific_7,fixed,NBspecific_7_fixed,,,,,,,,False,,,0
+target,6,True,0.0013070970016997308,True,,,NBspecific,NBspecific_8,reproduced,NBspecific_8_reproduced,missing-column,KeyError,'Amount',3.0,df['Amount'],['df'],"`df` has columns: V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, ....",True,KeyError,3.0,0
+target,6,True,0.0015367550004157238,False,,,NBspecific,NBspecific_8,fixed,NBspecific_8_fixed,,,,,,,,False,,,0
+target,11,True,0.0006825799973739777,True,,,NBspecific,NBspecific_9,reproduced,NBspecific_9_reproduced,missing-column,KeyError,[10472] not found in axis,2.0,"df.drop([10472],inplace = True)",['df'],,True,KeyError,2.0,0
+target,11,True,0.0007827289991837461,False,,,NBspecific,NBspecific_9,fixed,NBspecific_9_fixed,,,,,,,,False,,,0
+target,10,True,0.004214238997519715,False,,,numpy,numpy_1,reproduced,numpy_1_reproduced,,,,,,,,True,IndexError,18.0,0
+target,10,True,0.002793121999275172,False,,,numpy,numpy_1,fixed,numpy_1_fixed,,,,,,,,False,,,0
+target,18,True,0.0027516500013007317,False,,,numpy,numpy_10,reproduced,numpy_10_reproduced,,,,,,,,True,ValueError,9.0,0
+target,18,True,0.003643344000010984,False,,,numpy,numpy_10,fixed,numpy_10_fixed,,,,,,,,False,,,0
+target,8,True,0.0021174790017539635,False,,,numpy,numpy_11,reproduced,numpy_11_reproduced,,,,,,,,True,ValueError,6.0,0
+target,8,True,0.0025106809989665635,False,,,numpy,numpy_11,fixed,numpy_11_fixed,,,,,,,,False,,,0
+target,10,True,0.004518915000517154,False,,,numpy,numpy_12,reproduced,numpy_12_reproduced,,,,,,,,True,ValueError,33.0,0
+target,10,True,0.004463483001018176,False,,,numpy,numpy_12,fixed,numpy_12_fixed,,,,,,,,False,,,0
+target,32,True,0.0008873139995557722,False,,,numpy,numpy_13,reproduced,numpy_13_reproduced,,,,,,,,True,ValueError,1.0,0
+target,32,True,0.0010613100021146238,False,,,numpy,numpy_13,fixed,numpy_13_fixed,,,,,,,,False,,,0
+target,22,True,0.0021872620018257294,False,,,numpy,numpy_14,reproduced,numpy_14_reproduced,,,,,,,,True,AxisError,13.0,0
+target,22,True,0.0013700240015168674,False,,,numpy,numpy_14,fixed,numpy_14_fixed,,,,,,,,False,,,0
+target,28,True,0.004430529003002448,False,,,numpy,numpy_15,reproduced,numpy_15_reproduced,,,,,,,,True,ValueError,6.0,0
+target,28,True,0.0029171139976824634,False,,,numpy,numpy_15,fixed,numpy_15_fixed,,,,,,,,False,,,0
+target,20,True,0.000445088000560645,True,,,numpy,numpy_2,reproduced,numpy_2_reproduced,missing-attribute,AttributeError,'ndarray' object has no attribute 'join',1.0,X_train.join,['X_train'],,True,AttributeError,1.0,0
+target,20,True,0.0007921729993540794,False,,,numpy,numpy_2,fixed,numpy_2_fixed,,,,,,,,False,,,0
+target,8,True,0.0024774290031928103,False,,,numpy,numpy_3,reproduced,numpy_3_reproduced,,,,,,,,True,ValueError,17.0,0
+target,8,True,0.003414075999899069,False,,,numpy,numpy_3,fixed,numpy_3_fixed,,,,,,,,False,,,0
+target,23,True,0.0021730299995397218,False,,,numpy,numpy_4,reproduced,numpy_4_reproduced,,,,,,,,True,AttributeError,7.0,0
+target,23,True,0.0031351049983641133,False,,,numpy,numpy_4,fixed,numpy_4_fixed,,,,,,,,False,,,0
+target,6,True,0.0009795869991648942,True,,,numpy,numpy_5,reproduced,numpy_5_reproduced,array-dimensions,ValueError,"Expected 1D or 2D array, got 5D array instead",1.0,"np.savetxt('images.txt', images, delimiter=',', fmt='%d')",['images'],,True,ValueError,1.0,0
+target,6,True,0.0026034580005216412,False,,,numpy,numpy_5,fixed,numpy_5_fixed,,,,,,,,False,,,0
+target,10,True,0.0027010659978259355,False,,,numpy,numpy_6,reproduced,numpy_6_reproduced,,,,,,,,True,IndexError,16.0,0
+target,10,True,0.0036504890013020486,False,,,numpy,numpy_6,fixed,numpy_6_fixed,,,,,,,,False,,,0
+target,5,True,0.004897769002127461,False,,,numpy,numpy_7,reproduced,numpy_7_reproduced,,,,,,,,True,TypeError,96.0,0
+target,5,True,0.0050799079981516115,False,,,numpy,numpy_7,fixed,numpy_7_fixed,,,,,,,,False,,,0
+target,82,True,0.007014552000327967,False,,,numpy,numpy_8,reproduced,numpy_8_reproduced,,,,,,,,True,TypeError,12.0,0
+target,82,True,0.0070333019975805655,False,,,numpy,numpy_8,fixed,numpy_8_fixed,,,,,,,,False,,,0
+target,14,True,0.020103036000364227,False,,,numpy,numpy_9,reproduced,numpy_9_reproduced,,,,,,,,True,ValueError,20.0,0
+target,14,True,0.0228290310005832,False,,,numpy,numpy_9,fixed,numpy_9_fixed,,,,,,,,False,,,0
+target,25,True,0.0008889259988791309,False,,,other,lightgbm_1,reproduced,lightgbm_1_reproduced,,,,,,,,True,ValueError,2.0,0
+target,25,True,0.0010897029969783034,False,,,other,lightgbm_1,fixed,lightgbm_1_fixed,,,,,,,,False,,,0
+target,6,True,0.0016485170017404016,False,,,other,matplotlib_1,reproduced,matplotlib_1_reproduced,,,,,,,,True,TypeError,6.0,0
+target,6,True,0.002445424001052743,False,,,other,matplotlib_1,fixed,matplotlib_1_fixed,,,,,,,,False,,,0
+target,8,True,0.0011865150008816272,False,,,other,matplotlib_2,reproduced,matplotlib_2_reproduced,,,,,,,,True,TypeError,2.0,0
+target,8,True,0.0011678269984258804,False,,,other,matplotlib_2,fixed,matplotlib_2_fixed,,,,,,,,False,,,0
+target,18,True,0.0027074760000687093,False,,,other,matplotlib_3,reproduced,matplotlib_3_reproduced,,,,,,,,True,TypeError,10.0,0
+target,18,True,0.0022362259987858124,False,,,other,matplotlib_3,fixed,matplotlib_3_fixed,,,,,,,,False,,,0
+target,8,True,0.0012644790003832895,False,,,other,matplotlib_4,reproduced,matplotlib_4_reproduced,,,,,,,,True,TypeError,4.0,0
+target,8,True,0.0013308970010257326,False,,,other,matplotlib_4,fixed,matplotlib_4_fixed,,,,,,,,False,,,0
+target,6,True,0.0023237570021592546,False,,,other,matplotlib_5,reproduced,matplotlib_5_reproduced,,,,,,,,True,TypeError,2.0,0
+target,6,True,0.002508060999389272,False,,,other,matplotlib_5,fixed,matplotlib_5_fixed,,,,,,,,False,,,0
+target,11,True,0.0015083170001162216,False,,,other,matplotlib_6,reproduced,matplotlib_6_reproduced,,,,,,,,True,IndexError,4.0,0
+target,11,True,0.0014664640002592932,False,,,other,matplotlib_6,fixed,matplotlib_6_fixed,,,,,,,,False,,,0
+target,10,True,0.005668785001034848,False,,,other,seaborn_1,reproduced,seaborn_1_reproduced,,,,,,,,True,TypeError,6.0,0
+target,10,True,0.003413458998693386,False,,,other,seaborn_1,fixed,seaborn_1_fixed,,,,,,,,False,,,0
+target,5,True,0.0031613630017091054,False,,,other,seaborn_2,reproduced,seaborn_2_reproduced,,,,,,,,True,TypeError,7.0,0
+target,5,True,0.003561975001503015,False,,,other,seaborn_2,fixed,seaborn_2_fixed,,,,,,,,False,,,0
+target,5,True,0.001669212997512659,False,,,other,seaborn_3,reproduced,seaborn_3_reproduced,,,,,,,,True,TypeError,17.0,0
+target,5,True,0.0014340689995151479,False,,,other,seaborn_3,fixed,seaborn_3_fixed,,,,,,,,False,,,0
+target,5,True,0.0014263039993238635,False,,,other,seaborn_4,reproduced,seaborn_4_reproduced,,,,,,,,True,IndexError,6.0,0
+target,5,True,0.0012682870001299307,False,,,other,seaborn_4,fixed,seaborn_4_fixed,,,,,,,,False,,,0
+target,5,True,0.000986001999990549,False,,,other,seaborn_5,reproduced,seaborn_5_reproduced,,,,,,,,True,TypeError,2.0,0
+target,5,True,0.0011306699998385739,False,,,other,seaborn_5,fixed,seaborn_5_fixed,,,,,,,,False,,,0
+target,7,True,0.001022414999169996,False,,,other,seaborn_6,reproduced,seaborn_6_reproduced,,,,,,,,True,TypeError,1.0,0
+target,7,True,0.0008256229994003661,False,,,other,seaborn_6,fixed,seaborn_6_fixed,,,,,,,,False,,,0
+target,27,True,0.0005831229973409791,False,,,other,statsmodels_1,reproduced,statsmodels_1_reproduced,,,,,,,,True,ValueError,1.0,0
+target,27,True,0.0005989749988657422,False,,,other,statsmodels_1,fixed,statsmodels_1_fixed,,,,,,,,False,,,0
+target,18,True,0.0026830620008695405,False,,,other,statsmodels_2,reproduced,statsmodels_2_reproduced,,,,,,,,True,ValueError,4.0,0
+target,18,True,0.0040590579992567655,False,,,other,statsmodels_2,fixed,statsmodels_2_fixed,,,,,,,,False,,,0
+target,23,True,0.005889986001420766,False,,,other,torchvision_1,reproduced,torchvision_1_reproduced,,,,,,,,True,RuntimeError,63.0,0
+target,23,True,0.004033410998090403,False,,,other,torchvision_1,fixed,torchvision_1_fixed,,,,,,,,False,,,0
+target,22,True,0.002772638003079919,False,,,pandas,pandas_1,reproduced,pandas_1_reproduced,,,,,,,,True,AttributeError,4.0,0
+target,22,True,0.0018261969999002758,False,,,pandas,pandas_1,fixed,pandas_1_fixed,,,,,,,,False,,,0
+target,11,True,0.0015217859981930815,True,,,pandas,pandas_10,reproduced,pandas_10_reproduced,astype-int,ValueError,"invalid literal for int() with base 10: '10,000+'",1.0,df['Installs'].astype('int'),['df'],"The data contains '10,000+', which cannot be converted to an integer.",True,ValueError,1.0,0
+target,11,True,0.0012963890003447887,False,,,pandas,pandas_10,fixed,pandas_10_fixed,,,,,,,,False,,,0
+target,20,True,0.0030818920022284146,False,,,pandas,pandas_11,reproduced,pandas_11_reproduced,,,,,,,,True,KeyError,11.0,0
+target,20,True,0.001774488999217283,False,,,pandas,pandas_11,fixed,pandas_11_fixed,,,,,,,,False,,,0
+target,61,True,0.0016985050024231896,False,,,pandas,pandas_12,reproduced,pandas_12_reproduced,,,,,,,,True,KeyError,1.0,0
+target,61,True,0.0019618270016508177,False,,,pandas,pandas_12,fixed,pandas_12_fixed,,,,,,,,False,,,0
+target,29,True,0.0014475329990091268,False,,,pandas,pandas_13,reproduced,pandas_13_reproduced,,,,,,,,True,ValueError,5.0,0
+target,29,True,0.0019629369999165647,False,,,pandas,pandas_13,fixed,pandas_13_fixed,,,,,,,,False,,,0
+target,37,True,0.002603081000415841,False,,,pandas,pandas_14,reproduced,pandas_14_reproduced,,,,,,,,True,IndexError,12.0,0
+target,37,True,0.0018177509991801344,False,,,pandas,pandas_14,fixed,pandas_14_fixed,,,,,,,,False,,,0
+target,15,True,0.0006801119998272043,True,,,pandas,pandas_15,reproduced,pandas_15_reproduced,missing-column,KeyError,"['Alley', 'PoolQC', 'Fence', 'MiscFeature'] not found in axis",1.0,"test.drop(['Alley','PoolQC','Fence','MiscFeature','Id'],axis=1)",['test'],"`test` has columns: Id, MSSubClass, MSZoning, LotFrontage, LotArea, Street, LotShape, LandContour, Utilities, LotConfig, LandSlope, Neighborhood, ....",True,KeyError,1.0,0
+target,15,True,0.0006100440004956909,False,,,pandas,pandas_15,fixed,pandas_15_fixed,,,,,,,,False,,,0
+target,28,True,0.0010389410017523915,False,,,pandas,pandas_2,reproduced,pandas_2_reproduced,,,,,,,,True,KeyError,5.0,0
+target,28,True,0.0009914269976434298,False,,,pandas,pandas_2,fixed,pandas_2_fixed,,,,,,,,False,,,0
+target,3,True,0.0008887430012691766,False,,,pandas,pandas_3,reproduced,pandas_3_reproduced,,,,,,,,True,ValueError,1.0,0
+target,3,True,0.0008345559981535189,False,,,pandas,pandas_3,fixed,pandas_3_fixed,,,,,,,,False,,,0
+target,9,True,0.002105728999595158,False,,,pandas,pandas_4,reproduced,pandas_4_reproduced,,,,,,,,True,IndexError,13.0,0
+target,9,True,0.0020992909994674847,False,,,pandas,pandas_4,fixed,pandas_4_fixed,,,,,,,,False,,,0
+target,78,True,0.0008736630006751511,False,,,pandas,pandas_5,reproduced,pandas_5_reproduced,,,,,,,,True,ValueError,3.0,0
+target,78,True,0.0010315420004189946,False,,,pandas,pandas_5,fixed,pandas_5_fixed,,,,,,,,False,,,0
+target,6,True,0.0011660129966912791,True,,,pandas,pandas_6,reproduced,pandas_6_reproduced,astype-int,ValueError,invalid literal for int() with base 10: 'Order ID',1.0,df['Order ID'].astype('int'),['df'],"The data contains 'Order ID', which cannot be converted to an integer.",True,ValueError,1.0,0
+target,6,True,0.000896811001439346,False,,,pandas,pandas_6,fixed,pandas_6_fixed,,,,,,,,False,,,0
+target,6,True,0.0010984600012307055,False,,,pandas,pandas_7,reproduced,pandas_7_reproduced,,,,,,,,True,ValueError,1.0,0
+target,6,True,0.0009451969999645371,False,,,pandas,pandas_7,fixed,pandas_7_fixed,,,,,,,,False,,,0
+target,8,True,0.0010419380014354829,False,,,pandas,pandas_8,reproduced,pandas_8_reproduced,,,,,,,,True,ValueError,1.0,0
+target,8,True,0.0008645690031698905,False,,,pandas,pandas_8,fixed,pandas_8_fixed,,,,,,,,False,,,0
+target,4,True,0.0007360859999607783,True,,,pandas,pandas_9,reproduced,pandas_9_reproduced,missing-column,KeyError,'Total Gross (millions)',1.0,"df[""Total Gross (millions)""]",['df'],"`df` has columns: Movie_Title, Year, Director, Actors, Rating, Runtime(Mins), Censor, Total_Gross, main_genre, side_genre.",True,KeyError,1.0,0
+target,4,True,0.0011349509986757766,False,,,pandas,pandas_9,fixed,pandas_9_fixed,,,,,,,,False,,,0
+target,8,True,0.0031400830011989456,False,,,sklearn,sklearn_1,reproduced,sklearn_1_reproduced,,,,,,,,True,TypeError,2.0,0
+target,8,True,0.002643077001266647,False,,,sklearn,sklearn_1,fixed,sklearn_1_fixed,,,,,,,,False,,,0
+target,60,True,0.006005486000503879,False,,,sklearn,sklearn_10,reproduced,sklearn_10_reproduced,,,,,,,,True,KeyError,11.0,0
+target,60,True,0.005578955999226309,False,,,sklearn,sklearn_10,fixed,sklearn_10_fixed,,,,,,,,False,,,0
+target,6,True,0.0006557039996550884,True,,,sklearn,sklearn_11,reproduced,sklearn_11_reproduced,bad-argument,ValueError,"With n_samples=0, test_size=0.2 and train_size=None, the resulting train set will be empty. Adjust any of the aforementioned parameters.",1.0,"train_test_split(x, y, test_size=0.2, random_state=2)",[],,True,ValueError,1.0,0
+target,6,True,0.001379233999614371,False,,,sklearn,sklearn_11,fixed,sklearn_11_fixed,,,,,,,,False,,,0
+target,11,True,0.0005381930022849701,True,,,sklearn,sklearn_12,reproduced,sklearn_12_reproduced,missing-attribute,AttributeError,'SVC' object has no attribute 'feature_importances_',3.0,model.feature_importances_,['model'],,True,AttributeError,3.0,0
+target,11,True,0.0008158010023180395,False,,,sklearn,sklearn_12,fixed,sklearn_12_fixed,,,,,,,,False,,,0
+target,8,True,0.002182088999688858,False,,,sklearn,sklearn_13,reproduced,sklearn_13_reproduced,,,,,,,,True,ValueError,4.0,0
+target,8,True,0.003013519999512937,False,,,sklearn,sklearn_13,fixed,sklearn_13_fixed,,,,,,,,False,,,0
+target,18,True,0.0017625699983909726,True,,,sklearn,sklearn_14,reproduced,sklearn_14_reproduced,bad-value,ValueError,could not convert string to float: '9808 NE 204th Pl',2.0,"model.fit(X_train,y_train)",['X_train'],"The data contains the text '9808 NE 204th Pl', which this estimator cannot use as a number.",True,ValueError,2.0,0
+target,18,True,0.011649259999103379,False,,,sklearn,sklearn_14,fixed,sklearn_14_fixed,,,,,,,,False,,,0
+target,8,True,0.0020578929979819804,False,,,sklearn,sklearn_15,reproduced,sklearn_15_reproduced,,,,,,,,True,ValueError,7.0,0
+target,8,True,0.001984540002013091,False,,,sklearn,sklearn_15,fixed,sklearn_15_fixed,,,,,,,,False,,,0
+target,74,True,0.0007045419988571666,True,,,sklearn,sklearn_2,reproduced,sklearn_2_reproduced,not-fitted,NotFittedError,This DecisionTreeRegressor instance is not fitted yet.,1.0,DTRmodel.predict(dft_encoded),['DTRmodel'],`DTRmodel` has not been fitted.,True,NotFittedError,1.0,0
+target,74,True,0.0019143959980283398,False,,,sklearn,sklearn_2,fixed,sklearn_2_fixed,,,,,,,,False,,,0
+target,13,True,0.04205000300134998,False,,,sklearn,sklearn_3,reproduced,sklearn_3_reproduced,,,,,,,,True,ValueError,4.0,0
+target,13,True,0.003496436998830177,False,,,sklearn,sklearn_3,fixed,sklearn_3_fixed,,,,,,,,False,,,0
+target,138,True,0.0016959969980234746,True,,,sklearn,sklearn_4,reproduced,sklearn_4_reproduced,continuous-target,ValueError,Classification metrics can't handle a mix of binary and continuous targets,1.0,"balanced_accuracy_score(y_test, preds)","['y_test', 'preds']",,True,ValueError,1.0,0
+target,138,True,0.002961401998618385,False,,,sklearn,sklearn_4,fixed,sklearn_4_fixed,,,,,,,,False,,,0
+target,12,True,0.0008058439998421818,False,,,sklearn,sklearn_5,reproduced,sklearn_5_reproduced,,,,,,,,True,ValueError,6.0,0
+target,12,True,0.001300074000027962,False,,,sklearn,sklearn_5,fixed,sklearn_5_fixed,,,,,,,,False,,,0
+target,45,True,0.0009102639996854123,False,,,sklearn,sklearn_6,reproduced,sklearn_6_reproduced,,,,,,,,True,ValueError,1.0,0
+target,45,True,0.0006049369985703379,False,,,sklearn,sklearn_6,fixed,sklearn_6_fixed,,,,,,,,False,,,0
+target,18,True,0.005404226001701318,False,,,sklearn,sklearn_7,reproduced,sklearn_7_reproduced,,,,,,,,True,ValueError,13.0,0
+target,18,True,0.006432361999031855,False,,,sklearn,sklearn_7,fixed,sklearn_7_fixed,,,,,,,,False,,,0
+target,25,True,0.0011265659995842725,False,,,sklearn,sklearn_8,reproduced,sklearn_8_reproduced,,,,,,,,True,ValueError,4.0,0
+target,25,True,0.004421986999659566,False,,,sklearn,sklearn_8,fixed,sklearn_8_fixed,,,,,,,,False,,,0
+target,19,True,0.0045689289981964976,False,,,sklearn,sklearn_9,reproduced,sklearn_9_reproduced,,,,,,,,True,ValueError,3.0,0
+target,19,True,0.004282226997020189,False,,,sklearn,sklearn_9,fixed,sklearn_9_fixed,,,,,,,,False,,,0
+target,17,True,0.00091618399892468,False,,,tensorflow,tensorflow_1,reproduced,tensorflow_1_reproduced,,,,,,,,True,InvalidArgumentError,1.0,0
+target,17,True,0.0008728790016903076,False,,,tensorflow,tensorflow_1,fixed,tensorflow_1_fixed,,,,,,,,False,,,0
+target,19,True,0.0023987210006453097,False,,,tensorflow,tensorflow_10,reproduced,tensorflow_10_reproduced,,,,,,,,True,ValueError,3.0,0
+target,19,True,0.001467311998567311,False,,,tensorflow,tensorflow_10,fixed,tensorflow_10_fixed,,,,,,,,False,,,0
+target,15,True,0.0012460680009098724,False,,,tensorflow,tensorflow_11,reproduced,tensorflow_11_reproduced,,,,,,,,True,ValueError,1.0,0
+target,15,True,0.0006860029970994219,False,,,tensorflow,tensorflow_11,fixed,tensorflow_11_fixed,,,,,,,,False,,,0
+target,10,True,0.0013853060008841567,False,,,tensorflow,tensorflow_12,reproduced,tensorflow_12_reproduced,,,,,,,,True,ValueError,1.0,0
+target,10,True,0.0011567980000108946,False,,,tensorflow,tensorflow_12,fixed,tensorflow_12_fixed,,,,,,,,False,,,0
+target,11,True,0.0033405879985366482,False,,,tensorflow,tensorflow_13,reproduced,tensorflow_13_reproduced,,,,,,,,True,ValueError,7.0,0
+target,11,True,0.003328576000058092,False,,,tensorflow,tensorflow_13,fixed,tensorflow_13_fixed,,,,,,,,False,,,0
+target,4,True,0.0020374000014271587,False,,,tensorflow,tensorflow_14,reproduced,tensorflow_14_reproduced,,,,,,,,True,ValueError,36.0,0
+target,4,True,0.002814135998050915,False,,,tensorflow,tensorflow_14,fixed,tensorflow_14_fixed,,,,,,,,False,,,0
+target,14,True,0.0016714320008759387,False,,,tensorflow,tensorflow_15,reproduced,tensorflow_15_reproduced,,,,,,,,True,AttributeError,3.0,0
+target,14,True,0.0017119310032285284,False,,,tensorflow,tensorflow_15,fixed,tensorflow_15_fixed,,,,,,,,False,,,0
+target,5,True,0.0017022229985741433,False,,,tensorflow,tensorflow_2,reproduced,tensorflow_2_reproduced,,,,,,,,True,ValueError,11.0,0
+target,5,True,0.0015776649997860659,False,,,tensorflow,tensorflow_2,fixed,tensorflow_2_fixed,,,,,,,,False,,,0
+target,10,True,0.0006138050011941232,True,,,tensorflow,tensorflow_3,reproduced,tensorflow_3_reproduced,missing-attribute,AttributeError,'Sequential' object has no attribute 'load',1.0,model.load,['model'],,True,AttributeError,1.0,0
+target,10,True,0.0013620999998238403,False,,,tensorflow,tensorflow_3,fixed,tensorflow_3_fixed,,,,,,,,False,,,0
+target,12,True,0.004144659000303363,False,,,tensorflow,tensorflow_4,reproduced,tensorflow_4_reproduced,,,,,,,,True,ValueError,29.0,0
+target,12,True,0.004010069998912513,False,,,tensorflow,tensorflow_4,fixed,tensorflow_4_fixed,,,,,,,,False,,,0
+target,18,True,0.0009517170001345221,False,,,tensorflow,tensorflow_5,reproduced,tensorflow_5_reproduced,,,,,,,,True,InvalidArgumentError,2.0,0
+target,18,True,0.0009166089985228609,False,,,tensorflow,tensorflow_5,fixed,tensorflow_5_fixed,,,,,,,,False,,,0
+target,29,True,0.003727575000084471,False,,,tensorflow,tensorflow_6,reproduced,tensorflow_6_reproduced,,,,,,,,True,KeyError,6.0,0
+target,29,True,0.0024475640020682476,False,,,tensorflow,tensorflow_6,fixed,tensorflow_6_fixed,,,,,,,,False,,,0
+target,56,True,0.0017045049971784465,False,,,tensorflow,tensorflow_7,reproduced,tensorflow_7_reproduced,,,,,,,,True,ValueError,1.0,0
+target,56,True,0.002113335001922678,False,,,tensorflow,tensorflow_7,fixed,tensorflow_7_fixed,,,,,,,,False,,,0
+target,25,True,0.00131124300241936,False,,,tensorflow,tensorflow_8,reproduced,tensorflow_8_reproduced,,,,,,,,True,ValueError,1.0,0
+target,25,True,0.003162334000080591,False,,,tensorflow,tensorflow_8,fixed,tensorflow_8_fixed,,,,,,,,False,,,0
+target,20,True,0.0024089400030788966,False,,,tensorflow,tensorflow_9,reproduced,tensorflow_9_reproduced,,,,,,,,True,AttributeError,2.0,0
+target,20,True,0.003439235999394441,False,,,tensorflow,tensorflow_9,fixed,tensorflow_9_fixed,,,,,,,,False,,,0
+target,15,True,0.00246791899917298,False,,,torch,torch_1,reproduced,torch_1_reproduced,,,,,,,,True,RuntimeError,29.0,0
+target,15,True,0.002777345998765668,False,,,torch,torch_1,fixed,torch_1_fixed,,,,,,,,False,,,0
+target,7,True,0.0030305119980766904,False,,,torch,torch_10,reproduced,torch_10_reproduced,,,,,,,,True,TypeError,4.0,0
+target,7,True,0.003259990997321438,False,,,torch,torch_10,fixed,torch_10_fixed,,,,,,,,False,,,0
+target,19,True,0.0017552069984958507,False,,,torch,torch_11,reproduced,torch_11_reproduced,,,,,,,,True,RuntimeError,1.0,0
+target,19,True,0.001738984999974491,False,,,torch,torch_11,fixed,torch_11_fixed,,,,,,,,False,,,0
+target,13,True,0.0017737490015861113,False,,,torch,torch_12,reproduced,torch_12_reproduced,,,,,,,,True,TypeError,14.0,0
+target,13,True,0.001893564000056358,False,,,torch,torch_12,fixed,torch_12_fixed,,,,,,,,False,,,0
+target,13,True,0.0028202149987919256,False,,,torch,torch_13,reproduced,torch_13_reproduced,,,,,,,,True,RuntimeError,3.0,0
+target,13,True,0.002846653998858528,False,,,torch,torch_13,fixed,torch_13_fixed,,,,,,,,False,,,0
+target,1,True,0.026735503000963945,False,,,torch,torch_14,reproduced,torch_14_reproduced,,,,,,,,True,RuntimeError,35.0,0
+target,1,True,0.0346170209995762,False,,,torch,torch_14,fixed,torch_14_fixed,,,,,,,,False,,,0
+target,28,True,0.0032047539971244987,False,,,torch,torch_15,reproduced,torch_15_reproduced,,,,,,,,True,ValueError,2.0,0
+target,28,True,0.004362296000181232,False,,,torch,torch_15,fixed,torch_15_fixed,,,,,,,,False,,,0
+target,5,True,0.0019083320003119297,False,,,torch,torch_2,reproduced,torch_2_reproduced,,,,,,,,True,RuntimeError,4.0,0
+target,5,True,0.0027712959999917075,False,,,torch,torch_2,fixed,torch_2_fixed,,,,,,,,False,,,0
+target,24,True,0.0007587910004076548,False,,,torch,torch_3,reproduced,torch_3_reproduced,,,,,,,,True,ValueError,1.0,0
+target,24,True,0.0005608280007436406,False,,,torch,torch_3,fixed,torch_3_fixed,,,,,,,,False,,,0
+target,15,True,0.0057149599997501355,False,,,torch,torch_4,reproduced,torch_4_reproduced,,,,,,,,True,TypeError,49.0,0
+target,15,True,0.0072058290024870075,False,,,torch,torch_4,fixed,torch_4_fixed,,,,,,,,False,,,0
+target,6,True,0.00045646999933524057,False,,,torch,torch_5,reproduced,torch_5_reproduced,,,,,,,,True,TypeError,1.0,0
+target,6,True,0.0004519200010690838,False,,,torch,torch_5,fixed,torch_5_fixed,,,,,,,,False,,,0
+target,37,True,0.0030158560002746526,False,,,torch,torch_6,reproduced,torch_6_reproduced,,,,,,,,True,RuntimeError,6.0,0
+target,37,True,0.002431150001939386,False,,,torch,torch_6,fixed,torch_6_fixed,,,,,,,,False,,,0
+target,34,True,0.001188885002193274,False,,,torch,torch_7,reproduced,torch_7_reproduced,,,,,,,,True,TypeError,1.0,0
+target,34,True,0.001258020998648135,False,,,torch,torch_7,fixed,torch_7_fixed,,,,,,,,False,,,0
+target,27,True,0.0012853080006607343,False,,,torch,torch_8,reproduced,torch_8_reproduced,,,,,,,,True,RuntimeError,4.0,0
+target,27,True,0.0018348729972785804,False,,,torch,torch_8,fixed,torch_8_fixed,,,,,,,,False,,,0
+target,5,True,0.0012254020002728794,False,,,torch,torch_9,reproduced,torch_9_reproduced,,,,,,,,True,RuntimeError,1.0,0
+target,5,True,0.0011636980016191956,False,,,torch,torch_9,fixed,torch_9_fixed,,,,,,,,False,,,0

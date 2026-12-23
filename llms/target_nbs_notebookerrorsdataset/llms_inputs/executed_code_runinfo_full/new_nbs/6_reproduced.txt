@@ -1,0 +1,264 @@
+# Executed Cells:
+## Cell 1:
+
+import random
+import numpy as np
+
+## Cell 2:
+
+def synthetic_classification(n_samples=10, n_features=1, shuffle=False,
+                             random_seed=None):
+    '''
+    Generates a simple random synthetic dataset in a given shape.
+    Used for testing of generator classes.
+
+    X: each feature is a sequence i to i + n_samples where i is the feature no.
+    y data is 0 or 1 weighted very roughly 50/50.
+
+    These sequences are randomised if shuffle is set to True.
+
+    No error checking. Assumes all inputs are valid.
+
+    Params:
+    ------
+    n_samples: int, optional (default=10)
+        The number of samples
+
+    n_features: int, optional (default=1)
+        The number of features in the classification problem
+
+    shuffle: bool, optional (default=False)
+        If true then sequences are randomly shuffled
+
+    random_seed: int or None, optional (default=None)
+        If shuffle then controls the ordering of the sequences generated.
+
+    Returns:
+    --------
+    X, y
+    Where X and y are python lists and X will be a list of lists sized
+    (n_samples, n_features)
+
+    '''
+    X = [[(col * (n_samples)) + row for col in range(n_features)]
+                                          for row in range(n_samples)]
+    y = ([1] * (n_samples // 2)) + ([0] * ((n_samples // 2) + (n_samples % 2)))
+
+    if shuffle:
+        for lst in [X, y]:
+            random.seed(random_seed)
+            random.shuffle(lst)
+    return X, y
+
+## Cell 3:
+
+X, y = synthetic_classification(n_samples=3)
+print(X)
+print(y)
+
+## Cell 4:
+
+X, y = synthetic_classification(n_samples=6, n_features=2)
+print(X)
+print(y)
+
+## Cell 5:
+
+X, y = synthetic_classification(n_samples=6, n_features=2, shuffle=True,
+                                random_seed=42)
+print(X)
+print(y)
+
+## Cell 6:
+
+class LeaveOneOut:
+    '''
+    Leave one out dataset generator for cross validation.
+    '''
+    def __init__(self):
+        pass
+
+    def __repr__(self):
+        return 'LeaveOneOut()'
+
+    def get_n_splits(self, X):
+        '''
+        The number of splits returned by the cross validation
+        method.
+        '''
+        return len(X)
+
+    def split(self, X, y):
+        '''
+        Generator method.  Split the dataset
+        '''
+        for test_index in range(len(X)):
+
+
+            train_X = X[:test_index] + X[test_index + 1:]
+            train_y = y[:test_index] + y[test_index + 1:]
+
+
+            test_X, test_y = X[test_index], y[test_index]
+
+            yield train_X, train_y, test_X, test_y
+
+## Cell 7:
+
+
+X, y = synthetic_classification(n_samples=6, n_features=2, shuffle=False)
+
+
+cv = LeaveOneOut()
+
+
+
+for i, split_data in zip(range(cv.get_n_splits(X)), cv.split(X, y)):
+    train_X, train_y, test_X, test_y = split_data
+    print(f'Fold {i+1}:\nTrain:\tX:{train_X}, y:{train_y}')
+    print(f'Test:\tX:{test_X}, y:{test_y}')
+
+## Cell 8:
+
+def cross_validate(X, y, cv):
+    scores = []
+    print('split=> ', end='')
+    for i, split_data in zip(range(cv.get_n_splits(X)), cv.split(X, y)):
+        print(f'{i+1},', end=' ')
+        train_X, train_y, test_X, test_y = split_data
+
+
+        scores.append(random.uniform(0.8, 1))
+    print('end')
+    return scores
+
+## Cell 9:
+
+X, y = X, y = synthetic_classification(n_samples=160)
+scores = cross_validate(X, y, LeaveOneOut())
+
+
+print(f'cv score: {sum(scores) / len(scores):.2f}')
+
+## Cell 10:
+
+class KFold:
+    '''
+    A generator class for k-fold cross validation.
+    '''
+    def __init__(self, k=5, shuffle=False, random_seed=None):
+        self.k = k
+        self.random_seed = random_seed
+        self.shuffle = shuffle
+
+    def __repr__(self):
+        return f'KFold({self.k=}, {self.shuffle=}, {self.random_seed=})'
+
+
+    def get_n_splits(self, X):
+        '''
+        Return an integer representing the number of splits that
+        will be generated.
+
+        '''
+        return self.k
+
+    def split(self, X, y):
+        '''
+        Generator method.  Returns incremental splits of the dataset
+        on each call.
+
+        Params:
+        ------
+        X: list
+            python list containing X data. For multiple features
+            shape should be (n_samples, n_features)
+
+        y: list
+            python list containing y target data. For multiple
+            targets shape should be (n_samples, n_targets)
+
+        Returns:
+        --------
+        train_X, test_X, train_y, test_y
+
+        Where each is a python list
+        '''
+
+
+        idx = [i for i in range(len(X))]
+        if self.shuffle:
+            random.seed(self.random_seed)
+            random.shuffle(indicies)
+
+
+        split_len = int(len(X) / (self.k))
+
+        for test_idx in range(0, len(X), split_len):
+
+
+            train_X = self._fold_training_data(X, idx, test_idx, split_len)
+
+            test_X = [X[idx[i]] for i in range(test_idx, test_idx + split_len)]
+
+
+            train_y = self._fold_training_data(y, idx, test_idx, split_len)
+
+            test_y = [y[idx[i]] for i in range(test_idx, test_idx + split_len)]
+
+            yield train_X, test_X, train_y, test_y
+
+
+    def _fold_training_data(self, data, idx, test_idx, split_len):
+        '''
+        create training segments for X or y
+        '''
+        train_seg1 = [data[idx[i]] for i in range(test_idx)]
+        train_seg2 = [data[idx[i]] for i in range((test_idx + split_len),
+                                                 len(data))]
+        return train_seg1 + train_seg2
+
+## Cell 11:
+
+def modify_list(to_modify):
+    to_modify.append('shrubbery')
+    to_modify.append('another shrubbery')
+    print(f'inside function {to_modify=}')
+
+lst = ['knights', 'who', 'say', 'ni']
+print(f'Outside function BEFORE call {lst=}')
+modify_list(lst)
+print(f'Outside function AFTER call {lst=}')
+
+## Cell 12:
+
+X, y = X, y = synthetic_classification(n_samples=160)
+scores = cross_validate(X, y, KFold(k=5))
+
+
+print(f'cv score: {sum(scores) / len(scores):.2f}')
+
+## Cell 13:
+
+from abc import ABC, abstractmethod
+
+class AbstractSplitGenerator(ABC):
+    '''
+    Abstract base class for generating splits of X, y data
+    for machine learning cross validation.
+    '''
+    @abstractmethod
+    def get_n_splits(self, X):
+        pass
+
+    @abstractmethod
+    def split(X, y):
+        pass
+
+# Current relevent runtime information:
+{'AbstractSplitGenerator': {'execution_cell_source': {'cellno': 12,
+                                                      'lineno': 3},
+                            'type': "<class 'abc.ABCMeta'>"}}
+# Target Cell:
+
+cv = AbstractSplitGenerator()

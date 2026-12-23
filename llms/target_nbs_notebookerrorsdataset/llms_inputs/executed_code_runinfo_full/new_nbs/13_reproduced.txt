@@ -1,0 +1,95 @@
+# Executed Cells:
+## Cell 1:
+
+import numpy as np
+import seaborn as sns
+import collections
+import pandas as pd
+import networkx as nx
+import matplotlib.pyplot as plt
+
+## Cell 2:
+
+distributions = dict()
+
+
+## Cell 3:
+
+
+for exponent in [2.5]:
+  distributions["power-law $\gamma="+str(exponent)+"$"] = nx.utils.powerlaw_sequence(100000,exponent=exponent)
+  distributions["power-law $\gamma="+str(exponent)+"$"] = [int(x) for x in distributions["power-law $\gamma="+str(exponent)+"$"]]
+
+## Cell 4:
+
+
+lams=[3,2,1,0.5,0.1]
+for lam in lams:
+  distributions["poisson $\lambda="+str(lam)+"$"] = np.random.poisson(lam=lam,size=100000)
+
+## Cell 5:
+
+
+scales=[3,2,1,0.5,0.1]
+for scale in scales:
+  distributions["exponential $\lambda="+str(scale)+"$"] = np.random.exponential(scale=scale,size=100000)
+  distributions["exponential $\lambda="+str(scale)+"$"] = [int(x) for x in distributions["exponential $\lambda="+str(scale)+"$"]]
+
+## Cell 6:
+
+
+means=[0.01,0.1,1]
+sigmas=[1,3,6]
+
+for mean in means:
+  for sigma in sigmas:
+    distributions["lognormal $\mu="+str(mean)+",\sigma="+str(sigma)+"$"] = np.random.lognormal(mean=mean,sigma=sigma,size=100000)
+    distributions["lognormal $\mu="+str(mean)+",\sigma="+str(sigma)+"$"] = [int(x) for x in distributions["lognormal $\mu="+str(mean)+",\sigma="+str(sigma)+"$"]]
+
+## Cell 7:
+
+df = pd.DataFrame()
+for name,distrib in distributions.items():
+  count = collections.Counter(distrib)
+  temp = pd.DataFrame()
+  temp["k"]=list(count.keys())
+  temp["P(k)"]=[x/100000 for x in list(count.values()) if x/100000>0]
+  temp["Distribution"]=[name]*len(count)
+
+  df = pd.concat([df,temp])
+
+# Current relevent runtime information:
+{'__method__plt_subplots': {'type': "<class 'function'>"},
+ '__method__sns_lineplot': {'type': "<class 'function'>"},
+ 'df': {'execution_cell_source': {'cellno': 6, 'lineno': 9},
+        'has_nan': False,
+        'per_column': {'Distribution': {'dtype': 'object',
+                                        'example_values': ['exponential '
+                                                           '$\\lambda...',
+                                                           'lognormal '
+                                                           '$\\mu=0.01,...',
+                                                           'lognormal '
+                                                           '$\\mu=0.1,\\...',
+                                                           'poisson '
+                                                           '$\\lambda=0.5...',
+                                                           'lognormal '
+                                                           '$\\mu=1,\\si...'],
+                                        'num_unique': 20,
+                                        'type': 'categorical'},
+                       'P(k)': {'dtype': 'float64',
+                                'num_unique': 477,
+                                'type': 'continuous',
+                                'value_range': (1e-05, 0.99996)},
+                       'k': {'dtype': 'int64',
+                             'num_unique': 28637,
+                             'type': 'continuous',
+                             'value_range': (0, 335545937627)}},
+        'shape': (43149, 3),
+        'type': 'pandas.core.frame.DataFrame'},
+ 'plt': {'type': "<class 'module'>"},
+ 'sns': {'type': "<class 'module'>"}}
+# Target Cell:
+
+fig, ax = plt.subplots(figsize=(20, 10))
+sns.lineplot("k","P(k)",hue="Distribution",data=df,ax=ax)
+ax.set_xlim(0,10)

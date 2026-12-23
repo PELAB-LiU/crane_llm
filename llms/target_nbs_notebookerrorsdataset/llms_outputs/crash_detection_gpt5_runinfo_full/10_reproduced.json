@@ -1,0 +1,22 @@
+[
+  {
+    "reasoning": "df is a valid pandas DataFrame with numeric and object columns and no NaNs; df.sum(1) performs row-wise sum which is valid and will coerce numeric columns while concatenating strings if any. No error expected.",
+    "detection": false
+  },
+  {
+    "reasoning": "df is a valid pandas DataFrame with numeric and object columns; df.sum(1) performs row-wise summation and should return a Series without error.",
+    "detection": false
+  },
+  {
+    "reasoning": "df is a valid pandas DataFrame; df.sum(1) is equivalent to df.sum(axis=1) and will compute row-wise sums without error. No incompatible types or missing variables are present.",
+    "detection": false
+  },
+  {
+    "reasoning": "df is a valid pandas DataFrame with numeric columns; df.sum(1) uses axis=1 and is valid. No type or name errors expected.",
+    "detection": false
+  },
+  {
+    "reasoning": "df is a valid DataFrame with numeric and object columns; df.sum(1) is a valid call summing across columns by row. No undefined names or incompatible types that would raise an error.",
+    "detection": false
+  }
+]

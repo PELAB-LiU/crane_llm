@@ -1,0 +1,388 @@
+# Executed Cells:
+## Cell 1:
+
+%cd data
+
+import pandas as pd
+from tqdm.auto import tqdm
+import numpy as np
+from slugify import slugify
+import ast
+from IPython.display import display, HTML
+import matplotlib.pyplot as plt
+import booleanize
+from sklearn.preprocessing import StandardScaler
+
+from sklearn.decomposition import PCA
+from sklearn.metrics import accuracy_score, confusion_matrix
+from sklearn.model_selection import train_test_split
+
+import pandas as pd
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.decomposition import TruncatedSVD
+from sklearn.decomposition import NMF
+from sklearn.metrics.pairwise import cosine_similarity
+
+from scipy.stats import hmean
+from collections import defaultdict, Counter, OrderedDict
+from copy import deepcopy
+
+import math
+from ipywidgets import interact, interactive, fixed, interact_manual
+import ipywidgets as widgets
+
+import operator
+import functools
+
+import csv
+import random
+import reorder_list
+from wordcloud import WordCloud
+
+from inflection import singularize, pluralize
+import copy
+import string
+import nltk
+nltk.download('stopwords')
+
+from nltk.corpus import stopwords
+s=set(stopwords.words('english'))
+
+## Cell 2:
+
+artists = pd.read_pickle("H.pkl")
+playlists = pd.DataFrame.transpose(pd.read_pickle("W.pkl"))
+
+artists = pd.DataFrame.divide(artists,np.max(artists,axis=1),axis=0)
+playlists = pd.DataFrame.divide(playlists,np.max(playlists,axis=1),axis=0)
+
+artists = artists ** (3/4)
+playlists = playlists ** (2/3)
+
+## Cell 3:
+
+!pip install inflection
+
+## Cell 4:
+
+artists_df = pd.read_pickle("artists_lookup.pkl")
+playlists_df = pd.read_pickle("playlists_lookup.pkl")
+
+artists_df = artists_df.reset_index().set_index('name').loc[artists.columns].reset_index().set_index('id')
+playlists_df = playlists_df.loc[playlists.columns]
+
+## Cell 5:
+
+tracks_df = pd.read_pickle("unique_tracks.pkl")
+
+## Cell 6:
+
+component_names = artists.index.tolist()
+assert component_names == playlists.index.tolist()
+
+n_clusters = len(artists.index)
+assert n_clusters == len(playlists.index)
+
+n_artists = len(artists.columns)
+n_playlists = len(playlists.columns)
+
+print("clusters count:", n_clusters)
+print("-------------------\n")
+
+print("artists count:", n_artists)
+print("playlists count:", n_playlists)
+
+## Cell 7:
+
+cur_map = {
+    1: 74, 2: 60, 3: 59, 4: 46, 5: 72, 6: 75, 7: 36, 8: 67,
+    9: 48, 10: 73, 11: 65, 12: 11, 13: 57, 14: 43, 15: 52,
+    16: 34, 17: 17, 18: 69, 19: 30, 20: 71, 21: 54, 22: 68,
+    23: 70, 24: 23, 25: 47, 26: 64, 27: 58, 28: 66, 29: 32,
+    30: 22, 31: 44, 32: 7, 33: 61, 34: 33, 35: 38, 36: 50,
+    37: 51, 38: 45, 39: 14, 40: 6, 41: 35, 42: 8, 43: 3,
+    44: 26, 45: 5, 46: 62, 47: 13, 48: 41, 49: 18, 50: 53,
+    51: 28, 52: 27, 53: 37, 54: 63, 55: 39, 56: 9, 57: 4,
+    58: 24, 59: 25, 60: 31, 61: 21, 62: 42, 63: 55, 64: 15,
+    65: 49, 66: 56, 67: 40, 68: 1, 69: 29, 70: 2, 71: 20,
+    72: 10, 73: 12, 74: 16, 75: 19
+}
+
+label_dict = {
+    1: "house (2605, daft punk)",
+    2: "pop (1713, marshmello)",
+    3: "soundtracks (1219, hans zimmer)",
+    5: "downtempo (1160, air)",
+    7: "electronic (1083, moby)",
+    8: "cyberpunk (1051, perturbator)",
+    12: "chill (931, tycho)",
+    14: "abstract (887, chilly gonzales)",
+    15: "geeky (858, rush)",
+    16: "edm (844, tiesto)",
+    17: "dance pop (841, beyonce)",
+    18: "hard rock (837, metallica)",
+    19: "indie (835, phoenix)",
+    21: "hip hop (818, nas)",
+    22: "chillhop (816, nujabes)",
+    23: "metal (805, slipknot)",
+    24: "modern rock (796, oasis)",
+    30: "classic rock (709, beatles)",
+    34: "90s rap (685, 2pac)",
+    37: "ambient (611, album leaf)",
+    39: "drum and bass (609, griz)",
+    40: "pop punk (608, weezer)",
+    42: "dubstep (567, skrillex)",
+    47: "modern rap (538, drake)",
+    51: "classical (491, mozart)",
+    55: "chillwave (412, washed out)",
+    61: "indietronica (358, the xx)",
+    62: "nu jazz (345, zero 7)"
+}
+
+label_dict = dict(
+    (f"component_{cur_map[k]}", v) for (k, v) in label_dict.items()
+)
+
+## Cell 8:
+
+artists.rename(index=label_dict, inplace=True)
+playlists.rename(index=label_dict, inplace=True)
+
+drop_rows = [ component_name for component_name in component_names if component_name in artists.index ]
+
+artists.drop(drop_rows, inplace=True)
+playlists.drop(drop_rows, inplace=True)
+
+assert artists.index.tolist() == playlists.index.tolist()
+
+## Cell 9:
+
+playlists
+
+## Cell 10:
+
+font = {
+
+
+        'size'   : 12}
+
+plt.rc('font', **font)
+
+track_counts = list(map(len,playlists_df.playlist_tracks))
+
+plt.figure(figsize=(7,5))
+
+pl = plt.hist(
+    track_counts,
+    bins=np.logspace(np.log10(1),np.log10(np.max(track_counts)), 25),
+    color="darkgreen", alpha=0.75
+)
+
+
+plt.gca().set_xscale("log")
+plt.title("Songs per Playlist")
+plt.ylabel("Count");
+
+## Cell 11:
+
+artists_df
+
+## Cell 12:
+
+tracks_df
+
+## Cell 13:
+
+cur_str = " ".join(playlists_df.name).lower()
+exclude = set(string.punctuation)
+cur_str = ''.join(ch for ch in cur_str if ch not in exclude)
+
+cur_str = list(filter(lambda w: not w in s and len(w) > 2,cur_str.split()))
+cur_counter = Counter(cur_str)
+
+for cur_key, cur_value in copy.deepcopy(cur_counter).items():
+    try:
+        int(cur_key)
+        del cur_counter[cur_key]
+        continue
+    except:
+        pass
+
+    other_key = None
+
+    if cur_key != singularize(cur_key) and singularize(cur_key) in cur_counter:
+        other_key = singularize(cur_key)
+    elif cur_key != pluralize(cur_key) and pluralize(cur_key) in cur_counter:
+        other_key = pluralize(cur_key)
+
+    if other_key:
+        other_value = cur_counter[other_key]
+
+        if cur_value > other_value:
+            cur_counter[cur_key] += other_value
+            del cur_counter[other_key]
+            continue
+        else:
+            cur_counter[other_key] += cur_value
+            del cur_counter[cur_key]
+            continue
+
+    if cur_value >= 10 : continue
+    del cur_counter[cur_key]
+
+del cur_counter['👨\u200d💻']
+del cur_counter["festivalplaylistio"]
+del cur_counter["coding"]
+del cur_counter["programming"]
+
+del cur_counter["fcknye"]
+del cur_counter["code"]
+del cur_counter["dour"]
+del cur_counter["shit"]
+del cur_counter["bruxelless"]
+del cur_counter["music"]
+del cur_counter["playlist"]
+del cur_counter["mix"]
+del cur_counter["weekly"]
+del cur_counter["working"]
+del cur_counter["songs"]
+del cur_counter["song"]
+del cur_counter["like"]
+del cur_counter["track"]
+del cur_counter["tracks"]
+del cur_counter["bitch"]
+del cur_counter["get"]
+del cur_counter["high"]
+del cur_counter["keep"]
+del cur_counter["things"]
+
+wordcloud = WordCloud(width = 1600, height = 900,
+                      collocations=False,background_color='white',max_font_size = 150).generate_from_frequencies(cur_counter)
+
+
+def grey_color_func(word, font_size, position, orientation, random_state=None,
+                    **kwargs):
+    return "hsl(0, 0%%, %d%%)" % random.randint(55, 85)
+
+
+
+
+
+wordcloud.recolor(color_func = grey_color_func)
+
+plt.figure(figsize=(16,9))
+plt.imshow(wordcloud)
+plt.axis("off")
+plt.show()
+
+
+
+## Cell 14:
+
+is_coding_list = []
+init_year_list_mean = []
+init_year_list_std = []
+
+for cur_genre in playlists.index:
+    raw_genre_playlists = playlists.loc[cur_genre]
+    raw_genre_playlists = raw_genre_playlists[raw_genre_playlists > 1e-8]
+
+    genre_playlists = playlists_df.loc[raw_genre_playlists.index.tolist()]
+
+    is_coding = genre_playlists.is_coding * raw_genre_playlists
+    is_not_coding = genre_playlists.is_programming * raw_genre_playlists
+
+    is_coding_list.append(
+        np.sum(is_coding) / ( np.sum(is_coding) + np.sum(is_not_coding) )
+    )
+
+    cur_set = set(raw_genre_playlists.index.tolist())
+
+    cur_tracks = tracks_df.loc[[
+        track_index for (track_index, track_playlists)
+        in zip(tracks_df.index.tolist(), tracks_df.track_playlists.values.tolist())
+        if set(track_playlists) & cur_set
+    ]]
+
+    print(cur_tracks.track_artists)
+
+    print(cur_tracks.track_playlists)
+
+    break
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Cell 15:
+
+list(zip(tracks_df.index.tolist(), tracks_df.track_playlists.values.tolist()))[0]
+
+# Current relevent runtime information:
+{'__method__artists_df_loc': {'type': '<class '
+                                      "'pandas.core.indexing._LocIndexer'>"},
+ '__method__genre_playlists_playlist_tracks': {'dtype': 'object',
+                                               'has_nan': False,
+                                               'length': 1591,
+                                               'type': 'pandas.core.series.Series'},
+ '__method__tracks_df_loc': {'type': '<class '
+                                     "'pandas.core.indexing._LocIndexer'>"},
+ 'artists_df': {'execution_cell_source': {'cellno': 3, 'lineno': 4},
+                'has_nan': False,
+                'per_column': {'index': {'dtype': 'object',
+                                         'example_values': ['Daphni',
+                                                            'Bill Evans',
+                                                            'Jorja Smith',
+                                                            'Aaron Smith',
+                                                            'Flashworx'],
+                                         'num_unique': 4803,
+                                         'type': 'categorical'}},
+                'shape': (4806, 1),
+                'type': 'pandas.core.frame.DataFrame'}}
+# Target Cell:
+
+raw_tracks = [ cur_track for cur_tracks in genre_playlists.playlist_tracks for cur_track in cur_tracks ]
+genre_tracks = tracks_df.loc[raw_tracks]
+
+artists_df.loc[genre_tracks.loc["4PbZ1dClx4HnT67mPcbyX"].track_artists.iloc[0]]

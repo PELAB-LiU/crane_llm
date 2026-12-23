@@ -1,0 +1,43 @@
+Notebooks replayed: 29, failed: 0
+
+== Target cells ==
+Targets whose earlier cells all ran in this replay: 29/29 (100.0%)
+Crashes found (reproduced targets flagged): 5/29 (17.2%)
+Right exception, of crashes found: 5/5 (100.0%)
+Right line, of crashes found with a known line: 5/5 (100.0%)
+Check time: median 0.7 ms, p95 2.8 ms, max 3.6 ms (n=29)
+
+Crashes found by library:
+         found  cases
+lib                  
+new_nbs      5     29
+
+Crashes found by rule:
+finding_rule
+broadcast          1
+ambiguous-truth    1
+abstract-class     1
+missing-column     1
+missing-key        1
+
+== Cells before the target (the check before each cell runs) ==
+Cells checked: 340 of 346 (cell magics are not checked), in the 29 notebooks that run any cell before the target
+Would have been stopped although they ran fine: 0/340 (0.0%)
+Raised in this replay (the environment differs from the original): 0, of which flagged 0/0
+Check time per cell: median 0.8 ms, p95 19.7 ms, max 58.5 ms (n=340)
+Cell run time: median 1.5 ms, p95 3338.6 ms, max 53407.0 ms (n=340)
+Check time relative to run time, per cell: median 41.5%
+Total check time relative to total run time: 0.44%
+
+== All checked cells ==
+Precision: 5/5 (100.0%)
+
+== Checker first, then the LLM (the answers main_LLM.py recorded, majority over the runs, CRANE-LLM with runtime information) ==
+gpt5    LLM only       recall 0.586  (TP 17 FN 12, n=29)
+gpt5    checker + LLM  recall 0.621  (TP 18 FN 11, n=29)
+Crashes predicted, of the 29 crashing targets: checker 5
+  gpt5    LLM only 17, checker + LLM 18
+LLM calls avoided: 5/29 (17.2%) crashing target cells answered by the checker alone
+GPT-5 tokens per query: median input 1032, output 49 (the recorded answer only; reasoning tokens were not recorded)
+GPT-5 input tokens avoided: 7586/32619 (23.3%)
+GPT-5 cost avoided per pass over the 29 crashing targets, at $1.25/$10.0 per million input/output tokens: $0.0119 of $0.0558 (21.3%)

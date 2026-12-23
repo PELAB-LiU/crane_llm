@@ -1,0 +1,210 @@
+# Executed Cells:
+## Cell 1:
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+data = np.loadtxt("data/raman.txt")
+
+wavenumber, intensity = data.T
+ind = (wavenumber >= 1000) & (wavenumber < 1500)
+
+
+plt.figure()
+plt.plot(wavenumber[ind], intensity[ind])
+plt.xlabel("Wavenumber")
+plt.ylabel("Intensity");
+
+## Cell 2:
+
+import pandas as pd
+
+df = pd.read_csv(
+    "data/raman.txt", delimiter="\t", index_col=0, names=["wavenumber", "intensity"]
+)
+df[(df.index >= 1000) & (df.index < 1500)].plot();
+
+## Cell 3:
+
+df.describe()
+
+## Cell 4:
+
+type(df)
+
+## Cell 5:
+
+df
+
+## Cell 6:
+
+type(df["intensity"])
+
+## Cell 7:
+
+df["intensity"].values
+
+## Cell 8:
+
+df["intensity"].iloc[0:5]
+
+## Cell 9:
+
+df.index
+
+## Cell 10:
+
+df.index[0:5]
+
+## Cell 11:
+
+df["intensity"][df.index[0:5]]
+
+## Cell 12:
+
+df.plot();
+
+## Cell 13:
+
+fname = "data/p-t.dat"
+url = "https://www.itl.nist.gov/div898/handbook/datasets/MODEL-4_4_4.DAT"
+
+import urllib.request
+
+
+req = urllib.request.Request(
+    url,
+    headers={"User-Agent": "Mozilla/5.0"}
+)
+
+with urllib.request.urlopen(req) as response, open(fname, "wb") as f:
+    f.write(response.read())
+
+## Cell 14:
+
+! head p-t.dat
+
+## Cell 15:
+
+df = pd.read_csv(
+    "data/p-t.dat",
+    delimiter="\s+",
+    skiprows=2,
+    names=[
+        "Run order",
+        "Day",
+        "Ambient Temperature",
+        "Temperature",
+        "Pressure",
+        "Fitted Value",
+        "Residual",
+    ],
+)
+df
+
+## Cell 16:
+
+df.plot();
+
+## Cell 17:
+
+df.plot(x="Temperature", y="Pressure", style="b.");
+
+## Cell 18:
+
+p1 = df.plot(x="Temperature", y="Pressure", style="b.")
+df.plot(x="Temperature", y="Fitted Value", ax=p1)
+
+p1.set_ylabel("values");
+
+## Cell 19:
+
+start, stop = None, None
+with open("data/log1.lammps") as f:
+    for i, line in enumerate(f):
+        if line.startswith("Step v_mytime"):
+            start = i
+        if line.startswith("Loop time of "):
+            stop = i - 1
+            break
+start, stop
+
+## Cell 20:
+
+df = pd.read_csv(
+    "data/log1.lammps",
+    skiprows=start,
+    header=0,
+    nrows=stop - start,
+    delimiter="\s+",
+    index_col=False,
+)
+df
+
+# Current relevent runtime information:
+{'__method__df_plot': {'type': "<class 'pandas.plotting._core.PlotAccessor'>"},
+ 'df': {'execution_cell_source': {'cellno': 19, 'lineno': 1},
+        'has_nan': False,
+        'per_column': {'CPU': {'dtype': 'float64',
+                               'num_unique': 2501,
+                               'type': 'continuous',
+                               'value_range': (0.0, 1288.0233)},
+                       'PotEng': {'dtype': 'float64',
+                                  'num_unique': 2468,
+                                  'type': 'continuous',
+                                  'value_range': (-1576.8745, -1559.1555)},
+                       'Press': {'dtype': 'float64',
+                                 'num_unique': 2501,
+                                 'type': 'continuous',
+                                 'value_range': (-6247.6768, 6673.7634)},
+                       'Step': {'dtype': 'int64',
+                                'num_unique': 2501,
+                                'type': 'continuous',
+                                'value_range': (0, 500000)},
+                       'Temp': {'dtype': 'float64',
+                                'num_unique': 2500,
+                                'type': 'continuous',
+                                'value_range': (883.05875, 1154.179)},
+                       'TotEng': {'dtype': 'float64',
+                                  'num_unique': 2476,
+                                  'type': 'continuous',
+                                  'value_range': (-1513.6955, -1488.9586)},
+                       'Volume': {'dtype': 'float64',
+                                  'num_unique': 1,
+                                  'type': 'continuous',
+                                  'value_range': (8894.6478, 8894.6478)},
+                       'v_mytime': {'dtype': 'int64',
+                                    'num_unique': 2501,
+                                    'type': 'continuous',
+                                    'value_range': (0, 2500)},
+                       'v_pxy': {'dtype': 'float64',
+                                 'num_unique': 2501,
+                                 'type': 'continuous',
+                                 'value_range': (-6747.6227, 7428.1767)},
+                       'v_pxz': {'dtype': 'float64',
+                                 'num_unique': 2501,
+                                 'type': 'continuous',
+                                 'value_range': (-7547.8097, 6523.4548)},
+                       'v_pyz': {'dtype': 'float64',
+                                 'num_unique': 2501,
+                                 'type': 'continuous',
+                                 'value_range': (-7509.4468, 6229.5043)},
+                       'v_v11': {'dtype': 'float64',
+                                 'num_unique': 2500,
+                                 'type': 'continuous',
+                                 'value_range': (1.3408976e-05, 0.0011154527)},
+                       'v_v22': {'dtype': 'float64',
+                                 'num_unique': 2501,
+                                 'type': 'continuous',
+                                 'value_range': (-0.00056416838,
+                                                 0.00053057745)},
+                       'v_v33': {'dtype': 'float64',
+                                 'num_unique': 2499,
+                                 'type': 'continuous',
+                                 'value_range': (1.2951038e-07,
+                                                 0.00091095575)}},
+        'shape': (2501, 14),
+        'type': 'pandas.core.frame.DataFrame'}}
+# Target Cell:
+
+df.plot(x="step", y="Press");

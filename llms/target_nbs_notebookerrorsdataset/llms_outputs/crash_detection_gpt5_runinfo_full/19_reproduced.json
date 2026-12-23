@@ -1,0 +1,22 @@
+[
+  {
+    "reasoning": "In modern Keras/TensorFlow, LSTM no longer accepts input_dim; it expects input_shape or input_length, so using input_dim will raise a ValueError. Also with 3D input, input_shape should be (timesteps, features) like (1, look_back).",
+    "detection": true
+  },
+  {
+    "reasoning": "Keras LSTM no longer accepts input_dim in the layer constructor; it requires input_shape or input_length with units. Using input_dim will raise a ValueError.",
+    "detection": true
+  },
+  {
+    "reasoning": "Keras LSTM in TF2 uses input_shape or input_dim via Input/units? In modern Keras, LSTM signature does not accept input_dim; should use input_shape=(timesteps, features). Passing input_dim likely raises TypeError.",
+    "detection": true
+  },
+  {
+    "reasoning": "Keras LSTM no longer supports input_dim; it expects input_shape or input_length, so using input_dim will raise an error. Also input should be 3D; using input_shape=(1, look_back) would be needed.",
+    "detection": true
+  },
+  {
+    "reasoning": "Keras LSTM no longer supports input_dim; must use input_shape or input_length with timesteps. With current Keras/TensorFlow, model.add(LSTM(4, input_dim=look_back)) will raise a TypeError about unexpected argument 'input_dim'.",
+    "detection": true
+  }
+]

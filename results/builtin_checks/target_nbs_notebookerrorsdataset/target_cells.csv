@@ -1,0 +1,30 @@
+role,code_cell_id,checked,check_seconds,flagged,run_seconds,run_error,lib,case,version,instance,crashes,crash_exception,crash_line,finding_rule,finding_exception,finding_message,finding_line,finding_snippet,finding_variables,finding_detail,prior_errors
+target,7,True,0.0021749480001744814,False,,,new_nbs,1,reproduced,1_reproduced,True,KeyError,1.0,,,,,,,,0
+target,14,True,0.0005615299996861722,False,,,new_nbs,10,reproduced,10_reproduced,True,TypeError,3.0,,,,,,,,0
+target,29,True,0.0003788169997278601,True,,,new_nbs,11,reproduced,11_reproduced,True,ValueError,1.0,broadcast,ValueError,"operands could not be broadcast together with shapes (3,3) (4,)",1.0,x + y,"['x', 'y']",,0
+target,14,True,0.001494002000981709,False,,,new_nbs,12,reproduced,12_reproduced,True,TypeError,1.0,,,,,,,,0
+target,7,True,0.001205363998451503,False,,,new_nbs,13,reproduced,13_reproduced,True,TypeError,2.0,,,,,,,,0
+target,9,True,0.0006993509996391367,False,,,new_nbs,14,reproduced,14_reproduced,True,KeyError,1.0,,,,,,,,0
+target,10,True,0.0007084589997248258,False,,,new_nbs,15,reproduced,15_reproduced,True,ValueError,3.0,,,,,,,,0
+target,33,True,0.00045057999886921607,False,,,new_nbs,16,reproduced,16_reproduced,True,TypeError,1.0,,,,,,,,0
+target,4,True,0.0006744220008840784,False,,,new_nbs,17,reproduced,17_reproduced,True,TypeError,3.0,,,,,,,,0
+target,16,True,0.0006623680019401945,False,,,new_nbs,18,reproduced,18_reproduced,True,LinAlgError,1.0,,,,,,,,0
+target,9,True,0.0010010789992520586,False,,,new_nbs,19,reproduced,19_reproduced,True,ValueError,2.0,,,,,,,,0
+target,62,True,0.00042982599916285835,False,,,new_nbs,2,reproduced,2_reproduced,True,LocalscopeException,2.0,,,,,,,,0
+target,37,True,0.00019195300046703778,True,,,new_nbs,20,reproduced,20_reproduced,True,ValueError,1.0,ambiguous-truth,ValueError,The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(),1.0,A,['A'],,0
+target,8,True,0.00044898100168211386,False,,,new_nbs,22,reproduced,22_reproduced,True,AttributeError,1.0,,,,,,,,0
+target,20,True,0.0005457820006995462,False,,,new_nbs,23,reproduced,23_reproduced,True,KeyError,1.0,,,,,,,,0
+target,3,True,0.0012293689978832845,False,,,new_nbs,26,reproduced,26_reproduced,True,ValueError,2.0,,,,,,,,0
+target,4,True,0.002731232001679018,False,,,new_nbs,27,reproduced,27_reproduced,True,TypeError,2.0,,,,,,,,0
+target,8,True,0.001318798000284005,False,,,new_nbs,28,reproduced,28_reproduced,True,LinAlgError,2.0,,,,,,,,0
+target,6,True,0.0010742350023065228,False,,,new_nbs,3,reproduced,3_reproduced,True,AttributeError,2.0,,,,,,,,0
+target,4,True,0.0007471809985872824,False,,,new_nbs,4,reproduced,4_reproduced,True,Exception,1.0,,,,,,,,0
+target,25,True,0.00288555999941309,False,,,new_nbs,5,reproduced,5_reproduced,True,IndexError,12.0,,,,,,,,0
+target,13,True,0.0002726150014495943,True,,,new_nbs,6,reproduced,6_reproduced,True,TypeError,1.0,abstract-class,TypeError,"Can't instantiate abstract class AbstractSplitGenerator with abstract methods get_n_splits, split",1.0,AbstractSplitGenerator(),['AbstractSplitGenerator'],,0
+target,12,True,0.0007094629982020706,False,,,new_nbs,7,reproduced,7_reproduced,True,ValueError,4.0,,,,,,,,0
+target,3,True,0.0016491369970026426,True,,,new_nbs,8,reproduced,8_reproduced,True,KeyError,22.0,missing-column,KeyError,['end'] not in index,22.0,"raw_df[['end', 'president']]",['raw_df'],"`raw_df` has columns: president, position, appointee, start_date, end_date, length, departure_day, gender, Unnamed: 8, Unnamed: 9.",0
+target,6,True,0.0002813039973261766,False,,,new_nbs,9,reproduced,9_reproduced,True,UnitConversionError,1.0,,,,,,,,0
+target,21,True,0.003644527001597453,False,,,new_nbs,24,reproduced,24_reproduced,True,ValueError,8.0,,,,,,,,0
+target,6,True,0.0014310219994513318,False,,,new_nbs,29,reproduced,29_reproduced,True,AttributeError,5.0,,,,,,,,0
+target,15,True,0.0010688269976526499,False,,,new_nbs,21,reproduced,21_reproduced,True,KeyError,4.0,,,,,,,,0
+target,20,True,0.0008365179965039715,True,,,new_nbs,25,reproduced,25_reproduced,True,KeyError,1.0,missing-key,KeyError,'CMIP.CNRM-CERFACS.CNRM-ESM2-1.historical.r1i1p1f2.Omon.thetao.gn.gs://cmip6/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r1i1p1f2/Omon/thetao/gn/v20181206/.nan.20181206',1.0,ddict['CMIP.CNRM-CERFACS.CNRM-ESM2-1.historical.r1i1p1f2.Omon.thetao.gn.gs://cmip6/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-...,['ddict'],,0

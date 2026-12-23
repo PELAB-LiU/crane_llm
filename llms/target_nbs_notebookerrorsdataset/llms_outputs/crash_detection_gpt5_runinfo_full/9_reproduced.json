@@ -1,0 +1,22 @@
+[
+  {
+    "reasoning": "distance is a length (lightyear) and time_interval is a time (year); adding incompatible units in astropy raises a UnitConversionError.",
+    "detection": true
+  },
+  {
+    "reasoning": "distance is a length Quantity and time_interval is a time Quantity; adding incompatible units in astropy raises a UnitConversionError.",
+    "detection": true
+  },
+  {
+    "reasoning": "distance is a length quantity and time_interval is a time quantity; adding incompatible units in astropy raises a UnitConversionError.",
+    "detection": true
+  },
+  {
+    "reasoning": "distance is a length quantity and time_interval is a time quantity; astropy prevents adding incompatible units and will raise a UnitConversionError.",
+    "detection": true
+  },
+  {
+    "reasoning": "Adding a length (lightyear) to a time (year) mixes incompatible units in Astropy, which raises a UnitConversionError.",
+    "detection": true
+  }
+]

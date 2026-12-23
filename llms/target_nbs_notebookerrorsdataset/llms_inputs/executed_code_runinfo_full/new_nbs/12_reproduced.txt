@@ -1,0 +1,204 @@
+# Executed Cells:
+## Cell 1:
+
+import logging
+
+import datetime
+import pandas as pd
+import os
+import warnings
+
+from PIL import Image
+import numpy as np
+from numpy import save, load
+
+from tensorflow import keras
+import tensorflow as tf
+from tensorflow.keras.optimizers import SGD, Adam
+from tensorflow.keras.callbacks import ModelCheckpoint, LearningRateScheduler, EarlyStopping, ReduceLROnPlateau, TensorBoard
+from tensorflow.keras import optimizers, losses, activations, models
+from tensorflow.keras.layers import Convolution2D, Dense, Input, Flatten, Dropout, MaxPooling2D, BatchNormalization,    GlobalMaxPool2D, Concatenate, GlobalMaxPooling2D, GlobalAveragePooling2D, Lambda, Conv2D
+from tensorflow.keras.applications.resnet50 import ResNet50
+from tensorflow.keras.applications.inception_resnet_v2 import InceptionResNetV2
+from tensorflow.keras.preprocessing.image import ImageDataGenerator
+from tensorflow.keras.models import Model, load_model
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+from tensorflow.keras import backend as K
+from tensorflow.keras.callbacks import TensorBoard
+from tensorflow.keras.utils import to_categorical
+
+import cv2
+
+from tqdm import tqdm
+from collections import Counter
+
+## Cell 2:
+
+logging.basicConfig(level=logging.DEBUG)
+warnings.simplefilter('ignore')
+warnings.filterwarnings("ignore")
+
+## Cell 3:
+
+def Get_Croped_image(img,bb_data):
+
+
+    x = bb_data[0]
+    y = bb_data[1]
+    w = bb_data[2]
+    h = bb_data[3]
+
+    crop_img = img[y:y+h, x:x+w]
+    return crop_img
+
+
+datagen = ImageDataGenerator(
+    rotation_range=20,
+    width_shift_range=0.05,
+    height_shift_range=0.05,
+    horizontal_flip=True,
+
+    zoom_range=0.1)
+
+def augment(im_array):
+    im_array = datagen.random_transform(im_array)
+    return im_array
+
+
+def read_and_resize(dataFrame, input_shape=(128,128)):
+
+    images = []
+    for index in dataFrame.index :
+        im_cv = cv2.imread(dataFrame["path"][index])
+
+
+        cv2.waitKey(0)
+
+
+        bb_data = (dataFrame["x"][index],dataFrame["y"][index],dataFrame["w"][index],dataFrame["h"][index])
+
+        im_cv = Get_Croped_image(im_cv,bb_data)
+        im_cv = cv2.resize(im_cv,input_shape)
+        im_means = cv2.mean(im_cv)
+        im_array = np.array(im_cv)
+
+        im_cv = np.array(im_array / (np.max(im_array)+ 0.001), dtype="float32")
+        im_cv = augment(im_cv)
+
+        images.append(im_cv)
+
+    return images
+
+
+## Cell 4:
+
+
+
+
+
+
+
+
+def gen(df, batch_size=4, aug=True):
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    while True:
+        for _, batch in enumerate([df[i:i+batch_size] for i in range(0,df.shape[0],batch_size)]):
+            labels = np.array(batch.out_ages.values)
+
+
+            labels_categorical = []
+            for label in labels:
+                labels_categorical.append(to_categorical(label,num_classes=100))
+            labels_categorical = np.array(labels_categorical)
+            if aug:
+
+                images = read_and_resize(batch)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            else:
+                images = np.array([read_and_resize(file_path) for file_path in batch.path.values])
+
+
+
+
+            return images, labels_categorical
+
+## Cell 5:
+
+df = pd.read_csv("data/croped_filter_expanded_data.csv")
+
+# Current relevent runtime information:
+{'df': {'execution_cell_source': {'cellno': 13, 'lineno': 1},
+        'has_nan': False,
+        'per_column': {'face_scores': {'dtype': 'float64',
+                                       'num_unique': 87299,
+                                       'type': 'continuous',
+                                       'value_range': (1.0001971296092955,
+                                                       7.381688760972822)},
+                       'h': {'dtype': 'int64',
+                             'num_unique': 354,
+                             'type': 'continuous',
+                             'value_range': (27, 400)},
+                       'out_ages': {'dtype': 'int64',
+                                    'num_unique': 97,
+                                    'type': 'continuous',
+                                    'value_range': (0, 98)},
+                       'out_genders': {'dtype': 'int64',
+                                       'num_unique': 2,
+                                       'type': 'binary',
+                                       'value_range': (0, 1)},
+                       'path': {'dtype': 'object',
+                                'example_values': ['./Dataset-copy/imdb_...',
+                                                   './Dataset-copy/imdb_...',
+                                                   './Dataset-copy/imdb_...',
+                                                   './Dataset-copy/imdb_...',
+                                                   './Dataset-copy/imdb_...'],
+                                'num_unique': 92564,
+                                'type': 'categorical'},
+                       'w': {'dtype': 'int64',
+                             'num_unique': 354,
+                             'type': 'continuous',
+                             'value_range': (27, 400)},
+                       'x': {'dtype': 'int64',
+                             'num_unique': 267,
+                             'type': 'continuous',
+                             'value_range': (3, 442)},
+                       'y': {'dtype': 'int64',
+                             'num_unique': 220,
+                             'type': 'continuous',
+                             'value_range': (4, 387)}},
+        'shape': (371225, 8),
+        'type': 'pandas.core.frame.DataFrame'},
+ 'gen': {'execution_cell_source': {'cellno': 12, 'lineno': 8},
+         'type': "<class 'function'>"}}
+# Target Cell:
+
+img = gen(df[0:5])

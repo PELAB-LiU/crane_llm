@@ -1,0 +1,61 @@
+# Executed Cells:
+## Cell 1:
+
+import networkx as nx
+import numpy as np
+
+## Cell 2:
+
+G = nx.random_regular_graph(3, 10, seed=2)
+nx.draw(G)
+
+## Cell 3:
+
+
+A = nx.adjacency_matrix(G).toarray()
+D = np.diag(np.ones(10) * 3)
+L = D - A
+
+L
+
+## Cell 4:
+
+L = nx.laplacian_matrix(G).toarray()
+L
+
+## Cell 5:
+
+np.array_equal(nx.laplacian_matrix(G).toarray(), D - A)
+
+## Cell 6:
+
+np.array_equal(L, L.T)
+
+## Cell 7:
+
+
+evals, evecs = np.linalg.eig(L)
+
+
+print(f"All above zero? {np.all(evals >= 0)}")
+
+
+sorted(evals)
+
+## Cell 8:
+
+L.sum(axis=0), L.sum(axis=1)
+
+# Current relevent runtime information:
+{'L': {'dtype': 'int64',
+       'execution_cell_source': {'cellno': 3, 'lineno': 1},
+       'has_nan': False,
+       'shape': (10, 10),
+       'type': 'numpy.ndarray',
+       'value_range': (-1, 3)},
+ '__method__np_linalg': {'type': "<class 'module'>"},
+ 'np': {'type': "<class 'module'>"}}
+# Target Cell:
+
+
+np.linalg.inv(L)

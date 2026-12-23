@@ -1,0 +1,47 @@
+# Executed Cells:
+## Cell 1:
+
+
+
+
+
+
+## Cell 2:
+
+!pip install vaex
+
+## Cell 3:
+
+import vaex
+file_export = "Meteorite_Landings.hdf5"
+
+## Cell 4:
+
+
+df = vaex.from_csv("data/Meteorite_Landings.csv")
+df.export_hdf5(path="Meteorite_Landings.hdf5", progress=True)
+
+## Cell 5:
+
+df = vaex.open(file_export)
+
+## Cell 6:
+
+%%time
+df["name"].value_counts()
+
+## Cell 7:
+
+%%time
+df.groupby("name").agg({'name':'count'}).sort("name")
+
+## Cell 8:
+
+df.head()
+
+# Current relevent runtime information:
+{'df': {'execution_cell_source': {'cellno': 4, 'lineno': 1},
+        'type': "<class 'vaex.dataframe.DataFrameLocal'>"}}
+# Target Cell:
+
+df.firstName.str.lower()

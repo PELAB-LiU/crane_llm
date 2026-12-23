@@ -1,0 +1,202 @@
+# Executed Cells:
+## Cell 1:
+
+import collections
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import gensim
+from gensim.models import Word2Vec
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import LabelEncoder
+from keras.models import Sequential
+from keras.layers import Dense
+from keras.layers import Flatten
+
+
+
+from tensorflow.keras.layers import Convolution1D, MaxPooling1D, Embedding
+
+
+from tensorflow.keras.preprocessing.text import Tokenizer
+from tensorflow.keras.preprocessing.sequence import pad_sequences
+
+from keras.utils import to_categorical
+
+from scikeras.wrappers import KerasClassifier
+from sklearn.model_selection import KFold
+from sklearn.model_selection import cross_val_score
+from tensorflow.keras.preprocessing.sequence import skipgrams
+
+## Cell 2:
+
+data = pd.read_csv("data/tweet_global_warming.csv", encoding="latin")
+print("Full dataset: {}".format(data.shape[0]))
+data['existence'].fillna(value='ambiguous', inplace = True)
+data['existence'].replace(('Y', 'N'), ('Yes', 'No'), inplace=True)
+data = data.dropna()
+print("dataset without NaN: {}".format(data.shape[0]))
+X = data.iloc[:,0]
+Y = data.iloc[:,1]
+print("Number of unique words: {}".format(len(np.unique(np.hstack(X)))))
+
+
+
+
+
+
+
+
+
+encoder = LabelEncoder()
+encoder.fit(Y)
+encoded_Y = encoder.transform(Y)
+
+
+Y = to_categorical(encoded_Y)
+
+## Cell 3:
+
+data.head()
+
+## Cell 4:
+
+
+print("Ambiguous data point: ")
+print (data.iloc[6083])
+print ("One hot coding for ambiguous: {}".format(Y[6083]))
+
+## Cell 5:
+
+
+print("average tweet length: ")
+result = list(map(len, X))
+print("{:.0f}".format(np.mean(list(map(len, X)))), 'characters')
+plt.subplot(121)
+plt.boxplot(result)
+plt.subplot(122)
+plt.hist(result, bins=10)
+plt.show()
+
+## Cell 6:
+
+print ("Training data: ")
+print ("X: ", X.shape,"Y: ", Y.shape)
+print ("Classes: ", np.unique(Y))
+print("Number of unique words: ", len(np.unique(np.hstack(X))))
+
+
+print("Tweet length: ")
+print("Mean %.0f words (std: %.2f)" % (np.mean(result), np.std(result)))
+
+## Cell 7:
+
+def read_data(data_file):
+    for i, line in enumerate (data_file):
+
+        yield gensim.utils.simple_preprocess (line)
+
+## Cell 8:
+
+data_file="data/tweet_global_warming.csv"
+vocab = list(read_data(data['tweet']))
+flat_vocab = [item for sublist in vocab for item in sublist]
+
+print (flat_vocab[0:10])
+
+## Cell 9:
+
+def build_dataset(vocab, n_words):
+    """Process the top n_words from raw inputs (vocab from read_data) into a dataset."""
+    count = [['UNK', -1]]
+    count.extend(collections.Counter(vocab).most_common(n_words - 1))
+    dictionary = dict()
+    for word, _ in count:
+        dictionary[word] = len(dictionary)
+    token = list()
+    unk_count = 0
+    for word in vocab:
+        if word in dictionary:
+            index = dictionary[word]
+        else:
+            index = 0
+            unk_count += 1
+        token.append(index)
+    count[0][1] = unk_count
+    reversed_dictionary = dict(zip(dictionary.values(), dictionary.keys()))
+    return token, count, dictionary, reversed_dictionary
+
+## Cell 10:
+
+top_words = 20000
+token, count, dictionary, reversed_dictionary = build_dataset(flat_vocab, top_words)
+
+## Cell 11:
+
+len(dictionary)
+
+## Cell 12:
+
+count[0:10]
+
+
+
+## Cell 13:
+
+data['tweet'].head()
+
+# Current relevent runtime information:
+{'Convolution1D': {'type': "<class 'type'>"},
+ 'Dense': {'type': "<class 'type'>"},
+ 'Embedding': {'type': "<class 'type'>"},
+ 'Flatten': {'type': "<class 'type'>"},
+ 'MaxPooling1D': {'type': "<class 'type'>"},
+ 'Sequential': {'type': "<class 'type'>"},
+ 'X': {'dtype': 'object',
+       'execution_cell_source': {'cellno': 2, 'lineno': 7},
+       'has_nan': False,
+       'length': 6087,
+       'type': 'pandas.core.series.Series',
+       'value_info': {'num_unique': 5541,
+                      'value_type': 'categorical or object'}},
+ 'Y': {'dtype': 'float64',
+       'execution_cell_source': {'cellno': 2, 'lineno': 24},
+       'has_nan': False,
+       'shape': (6087, 3),
+       'type': 'numpy.ndarray',
+       'value_range': (0.0, 1.0)},
+ 'pad_sequences': {'type': "<class 'function'>"},
+ 'top_words': {'execution_cell_source': {'cellno': 10, 'lineno': 1},
+               'type': "<class 'int'>",
+               'value': 20000},
+ 'train_test_split': {'type': "<class 'function'>"}}
+# Target Cell:
+
+top_words = 1000
+max_words = 150
+word_vec = 32
+test_split = 0.3
+
+X_train, X_test, y_train, y_test = train_test_split(X,Y, test_size=test_split)
+
+X_train = pad_sequences(X_train, maxlen=max_words)
+X_test = pad_sequences(X_test, maxlen=max_words)
+
+
+model = Sequential()
+model.add(Embedding(top_words+1, word_vec, input_length=max_words))
+model.add(Convolution1D(filters=word_vec, kernel_size=3, padding='same', activation='relu'))
+model.add(MaxPooling1D(pool_size=2))
+model.add(Flatten())
+model.add(Dense(250, activation='relu'))
+model.add(Dense(3, activation='sigmoid'))
+model.compile(loss='binary_crossentropy', optimizer='adam', metrics=['accuracy'])
+print(model.summary())
+
+
+model.fit(X_train, y_train, validation_data=(X_test, y_test), epochs=2, batch_size=128,
+    verbose=1)
+
+
+scores = model.evaluate(X_test, y_test, verbose=0)
+print("Accuracy: %.2f%%" % (scores[1]*100))

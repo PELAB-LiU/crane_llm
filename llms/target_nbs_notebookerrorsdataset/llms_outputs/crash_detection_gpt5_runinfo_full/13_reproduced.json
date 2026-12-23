@@ -1,0 +1,22 @@
+[
+  {
+    "reasoning": "sns.lineplot supports column name strings with data=df; df exists with required columns; plotting and setting xlim are valid. No clear error expected.",
+    "detection": false
+  },
+  {
+    "reasoning": "sns.lineplot with positional x/y/hue args is acceptable; df exists with required columns and no NaNs. Plotting then setting x-limits is valid.",
+    "detection": false
+  },
+  {
+    "reasoning": "sns.lineplot can accept x, y as positional column names and data=df. df exists with required columns and no NaNs; plt and sns are available. Setting xlim is valid. No clear error expected.",
+    "detection": false
+  },
+  {
+    "reasoning": "sns.lineplot with long-form DataFrame and string column names is valid; df exists and has required columns. Plotting with limits is fine.",
+    "detection": false
+  },
+  {
+    "reasoning": "df exists with required columns; seaborn.lineplot accepts positional x,y,hue,data,ax. Plotting and setting x-limits are valid. No obvious type or missing data issues.",
+    "detection": false
+  }
+]

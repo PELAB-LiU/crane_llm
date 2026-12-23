@@ -13,9 +13,12 @@ __pycache__/
 .env
 *.out
 
-# junobench
-target_nbs*
-new_nbs
+# Datasets, kept at the root; result folders named after them are not ignored
+/target_nbs*
+/new_nbs
+
+# What each replayed notebook printed
+results/*/*/logs/
 
 # **/crash_detection_gpt5_code/
 # **/crash_detection_gpt5_runinfo/

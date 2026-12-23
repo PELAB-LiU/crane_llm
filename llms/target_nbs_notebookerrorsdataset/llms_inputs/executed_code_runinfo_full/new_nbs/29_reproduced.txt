@@ -1,0 +1,164 @@
+# Executed Cells:
+## Cell 1:
+
+import warnings
+warnings.simplefilter("ignore")
+
+import os
+os.environ["CUDA_DEVICE_ORDER"]="PCI_BUS_ID"
+os.environ["CUDA_VISIBLE_DEVICES"]="1"
+
+import numpy as np
+import torch
+
+import datasets
+import pytorch_lightning as pl
+
+from datasets import load_dataset
+
+from transformers import (
+    AutoModel,
+    AutoModelForSeq2SeqLM,
+    AutoTokenizer,
+    DataCollatorForSeq2Seq,
+    Seq2SeqTrainingArguments,
+    Seq2SeqTrainer,
+)
+
+## Cell 2:
+
+model_name = "t5-small"
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+
+## Cell 3:
+
+
+class MyDataModule(pl.LightningDataModule):
+    def __init__(self, batch_size):
+        super().__init__()
+        self.batch_size = batch_size
+
+    def prepare_data(self):
+
+        load_dataset("cnn_dailymail", "3.0.0", split="train[:10%]")
+        load_dataset("cnn_dailymail", "3.0.0", split="validation[:10%]")
+
+    def setup(self, stage=None):
+
+        train_data = load_dataset("cnn_dailymail", "3.0.0", split="train[:10%]")
+        val_data = load_dataset("cnn_dailymail", "3.0.0", split="validation[:10%]")
+
+        self.train_ds = train_data.map(
+            self.preprocess_function,
+            batched=True,
+            batch_size=self.batch_size,
+            remove_columns=["article", "highlights", "id"]
+        )
+
+        self.val_ds = val_data.map(
+            self.preprocess_function,
+            batched=True,
+            batch_size=self.batch_size,
+            remove_columns=["article", "highlights", "id"]
+        )
+
+    def preprocess_function(self, batch):
+        inputs = tokenizer(batch["article"], padding="max_length", truncation=True, max_length=512)
+        outputs = tokenizer(batch["highlights"], padding="max_length", truncation=True, max_length=128)
+        batch["input_ids"] = inputs.input_ids
+        batch["attention_mask"] = inputs.attention_mask
+        batch["labels"] = outputs.input_ids.copy()
+        return batch
+
+    def train_dataloader(self):
+        return torch.utils.data.DataLoader(self.train_ds, batch_size=self.batch_size)
+
+    def val_dataloader(self):
+        return torch.utils.data.DataLoader(self.val_ds, batch_size=self.batch_size)
+
+## Cell 4:
+
+
+
+
+## Cell 5:
+
+import evaluate
+
+## Cell 6:
+
+class MyLightningModule(pl.LightningModule):
+    def __init__(self, model_name, learning_rate, weight_decay, batch_size):
+        super().__init__()
+        self.model_name = model_name
+        self.learning_rate = learning_rate
+        self.weight_decay = weight_decay
+        self.batch_size = batch_size
+
+
+        self.model = AutoModelForSeq2SeqLM.from_pretrained(self.model_name)
+
+
+
+        self.metric = evaluate.load("rouge")
+
+
+    def forward(self, input_ids, attention_mask, labels=None):
+        output = self.model(
+            input_ids=input_ids,
+            attention_mask=attention_mask,
+            labels=labels,
+        )
+        return output.loss, output.logits
+
+    def training_step(self, batch, batch_idx):
+        input_ids = batch["input_ids"]
+        attention_mask = batch["attention_mask"]
+        labels = batch["labels"]
+        loss, logits = self(input_ids, attention_mask, labels)
+        self.log('train_loss', loss, on_epoch=True, on_step=False)
+        return {'loss': loss, 'logits': logits}
+
+    def validation_step(self, batch, batch_idx):
+        input_ids = batch["input_ids"]
+        attention_mask = batch["attention_mask"]
+        labels = batch["labels"]
+        loss, logits = self(input_ids, attention_mask, labels)
+        self.log('val_loss', loss, on_epoch=True, on_step=False)
+        return {'loss': loss, 'logits': logits, "labels":labels}
+
+    def on_validation_epoch_end(self, outputs):
+        decoded_preds = []
+        decoded_labels = []
+        for output in outputs:
+            logits = output['logits']
+            labels = output['labels']
+            decoded_preds += self.tokenizer.batch_decode(logits, skip_special_tokens=True)
+            decoded_labels += self.tokenizer.batch_decode(labels, skip_special_tokens=True)
+
+
+        scores = self.metric.compute(predictions=decoded_preds, references=decoded_labels)
+
+
+
+
+    def configure_optimizers(self):
+        optimizer = torch.optim.AdamW(self.parameters(), lr=self.learning_rate, weight_decay=self.weight_decay)
+        return optimizer
+
+# Current relevent runtime information:
+{'MyDataModule': {'execution_cell_source': {'cellno': 2, 'lineno': 2},
+                  'type': "<class 'type'>"},
+ 'MyLightningModule': {'execution_cell_source': {'cellno': 5, 'lineno': 1},
+                       'type': "<class 'type'>"},
+ '__method__pl_Trainer': {'type': "<class 'type'>"},
+ '__method__torch_set_float32_matmul_precision': {'type': "<class 'function'>"},
+ 'pl': {'type': "<class 'module'>"},
+ 'torch': {'type': "<class 'module'>"}}
+# Target Cell:
+
+torch.set_float32_matmul_precision("medium")
+model = MyLightningModule(model_name="t5-small", learning_rate=1e-5, weight_decay=1e-4, batch_size=16)
+trainer = pl.Trainer(accelerator="cpu", max_epochs=1)
+dm = MyDataModule(batch_size=16)
+trainer.fit(model, datamodule=dm)

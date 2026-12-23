@@ -1,0 +1,151 @@
+# Executed Cells:
+## Cell 1:
+
+import numpy as np
+
+temperatures = np.array([
+    29.3, 42.1, 18.8, 16.1, 38.0, 12.5,
+    12.6, 49.9, 38.6, 31.3, 9.2, 22.2
+]).reshape(2, 2, 3)
+
+temperatures.shape
+
+## Cell 2:
+
+temperatures
+
+## Cell 3:
+
+np.swapaxes(temperatures, 1, 2)
+
+## Cell 4:
+
+import numpy as np
+
+table = np.array([
+    [5, 3, 7, 1, 2],
+    [2, 6, 7 , 9 ,3],
+    [1, 1, 1, 1, 8],
+    [4, 3, 2, 0, 10],
+])
+
+## Cell 5:
+
+table
+
+## Cell 6:
+
+table.flatten()
+
+## Cell 7:
+
+table.shape
+
+## Cell 8:
+
+table.max()
+
+## Cell 9:
+
+table.max(axis=0)
+
+## Cell 10:
+
+table.max(axis=1)
+
+## Cell 11:
+
+x = np.arange(24)
+
+## Cell 12:
+
+x
+
+## Cell 13:
+
+x.shape = 2, 3, -1
+
+## Cell 14:
+
+x
+
+## Cell 15:
+
+x.strides
+
+## Cell 16:
+
+x = np.arange(1000000)
+
+## Cell 17:
+
+x.shape = 100, 100, 100
+
+## Cell 18:
+
+%timeit x.flatten()
+
+## Cell 19:
+
+%timeit x.ravel()
+
+## Cell 20:
+
+x = np.array([[0, 0, 0], [10, 10, 10], [20, 20, 20]])
+
+## Cell 21:
+
+x
+
+## Cell 22:
+
+y = np.array([1, 2, 3])
+
+## Cell 23:
+
+y
+
+## Cell 24:
+
+x + y
+
+## Cell 25:
+
+x = np.array([[0], [10], [20]])
+
+## Cell 26:
+
+x.shape, y.shape
+
+## Cell 27:
+
+x + y
+
+## Cell 28:
+
+x = np.array([[0, 0, 0], [10, 10, 10], [20, 20, 20]])
+
+## Cell 29:
+
+y = np.arange(1, 5)
+
+# Current relevent runtime information:
+{'x': {'dtype': 'int64',
+       'execution_cell_source': {'cellno': 27, 'lineno': 1},
+       'has_nan': False,
+       'shape': (3, 3),
+       'type': 'numpy.ndarray',
+       'value_range': (0, 20)},
+ 'y': {'dtype': 'int64',
+       'execution_cell_source': {'cellno': 28, 'lineno': 1},
+       'has_nan': False,
+       'shape': (4,),
+       'type': 'numpy.ndarray',
+       'value_info': {'num_unique': 4,
+                      'unique_values': [1, 2, 3, 4],
+                      'value_type': 'categorical numeric(no more than 10 '
+                                    'unique values)'},
+       'value_range': (1, 4)}}
+# Target Cell:
+
+x + y

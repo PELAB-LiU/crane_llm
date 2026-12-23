@@ -1,0 +1,28 @@
+# Executed Cells:
+## Cell 1:
+
+!pip install localscope
+
+## Cell 2:
+
+from localscope import localscope
+
+## Cell 3:
+
+a = 'hello world'
+def myfun():
+   print(a)
+
+myfun()
+
+# Current relevent runtime information:
+{'myfun': {'execution_cell_source': {'cellno': 61, 'lineno': 2},
+           'type': "<class 'function'>"}}
+# Target Cell:
+
+a = 'hello world'
+@localscope
+def myfun():
+  print(a)
+
+myfun()

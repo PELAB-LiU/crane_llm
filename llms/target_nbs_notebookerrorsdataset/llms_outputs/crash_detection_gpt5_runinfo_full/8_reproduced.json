@@ -1,0 +1,22 @@
+[
+  {
+    "reasoning": "raw_df does not have 'start' or 'end' columns; available columns are 'start_date' and 'end_date'. Accessing raw_df[['end','president']] will raise a KeyError.",
+    "detection": true
+  },
+  {
+    "reasoning": "The Target Cell references columns 'start' and 'end' that do not exist in raw_df (available columns are 'start_date' and 'end_date'), causing a KeyError when applying functions.",
+    "detection": true
+  },
+  {
+    "reasoning": "The target cell references columns 'start' and 'end' that do not exist in raw_df (available are 'start_date' and 'end_date'), causing a KeyError when selecting raw_df[['end','president']] and raw_df[['start','president']].",
+    "detection": true
+  },
+  {
+    "reasoning": "The target cell references columns 'start' and 'end', but the loaded DataFrame has 'start_date' and 'end_date' instead; accessing non-existent columns will raise a KeyError during apply.",
+    "detection": true
+  },
+  {
+    "reasoning": "The target cell references columns 'start' and 'end' in raw_df, but the dataset has 'start_date' and 'end_date' instead; accessing non-existent columns will raise a KeyError. Also, applying fill_* expects string methods like endswith on potential NaNs.",
+    "detection": true
+  }
+]

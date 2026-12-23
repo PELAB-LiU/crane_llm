@@ -1,0 +1,66 @@
+Notebooks replayed: 222, failed: 0
+
+== Target cells ==
+Targets whose earlier cells all ran in this replay: 222/222 (100.0%)
+Crashes found (reproduced targets flagged): 29/111 (26.1%)
+False positives (fixed targets flagged): 0/111 (0.0%)
+Precision: 29/29 (100.0%)
+Right exception, of crashes found: 29/29 (100.0%)
+Right line, of crashes found with a known line: 29/29 (100.0%)
+Check time: median 1.8 ms, p95 7.0 ms, max 42.1 ms (n=222)
+
+Crashes found by library:
+            found  cases
+lib                     
+NBspecific     17     20
+numpy           2     15
+other           0     16
+pandas          4     15
+sklearn         5     15
+tensorflow      1     15
+torch           0     15
+
+Crashes found by rule:
+finding_rule
+undefined-name       13
+missing-column        5
+missing-attribute     3
+array-dimensions      2
+astype-int            2
+bad-argument          1
+bad-value             1
+not-fitted            1
+continuous-target     1
+
+== Cells before the target (the check before each cell runs) ==
+Cells checked: 1682 of 1682 (cell magics are not checked), in the 216 notebooks that run any cell before the target
+Would have been stopped although they ran fine: 0/1682 (0.0%)
+Raised in this replay (the environment differs from the original): 0, of which flagged 0/0
+Check time per cell: median 1.4 ms, p95 22.8 ms, max 194.3 ms (n=1682)
+Cell run time: median 26.1 ms, p95 5324.7 ms, max 167759.9 ms (n=1682)
+Check time relative to run time, per cell: median 6.6%
+Total check time relative to total run time: 0.23%
+
+== All checked cells ==
+Precision: 29/29 (100.0%)
+
+== Checker first, then the LLM (the paper's recorded answers, CRANE-LLM with runtime information) ==
+gpt5    LLM only       accuracy 0.806  precision 0.815  recall 0.793  F1 0.804  (TP 88 FP 20 FN 23 TN 91, n=222)
+gpt5    checker + LLM  accuracy 0.820  precision 0.820  recall 0.820  F1 0.820  (TP 91 FP 20 FN 20 TN 91, n=222)
+gemini  LLM only       accuracy 0.734  precision 0.678  recall 0.892  F1 0.770  (TP 99 FP 47 FN 12 TN 64, n=222)
+gemini  checker + LLM  accuracy 0.734  precision 0.678  recall 0.892  F1 0.770  (TP 99 FP 47 FN 12 TN 64, n=222)
+qwen    LLM only       accuracy 0.779  precision 0.860  recall 0.667  F1 0.751  (TP 74 FP 12 FN 37 TN 99, n=222)
+qwen    checker + LLM  accuracy 0.788  precision 0.864  recall 0.685  F1 0.764  (TP 76 FP 12 FN 35 TN 99, n=222)
+Crashes predicted, of the 111 crashing targets: checker 29
+  gpt5    LLM only 88, checker + LLM 91
+  gemini  LLM only 99, checker + LLM 99
+  qwen    LLM only 74, checker + LLM 76
+Crashes predicted and diagnosed (LLM: the paper's labels; checker: right exception and line), of the 111 crashing targets: checker 29
+  gpt5    LLM only 79, checker + LLM 82
+  gemini  LLM only 81, checker + LLM 81
+  qwen    LLM only 62, checker + LLM 65
+LLM calls avoided: 29/111 (26.1%) crashing target cells answered by the checker alone
+GPT-5 query time of those cells: median 1.57 s, against a checker median of 0.8 ms
+GPT-5 tokens per query: median input 1457, output 50 (the recorded answer only; reasoning tokens were not recorded)
+GPT-5 input tokens avoided: 36600/179263 (20.4%)
+GPT-5 cost avoided per pass over the 111 crashing targets, at $1.25/$10.0 per million input/output tokens: $0.0587 of $0.2836 (20.7%)

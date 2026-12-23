@@ -1,0 +1,22 @@
+[
+  {
+    "reasoning": "Column 'firstName' does not exist in df (previous cells use 'name'); accessing df.firstName will fail.",
+    "detection": true
+  },
+  {
+    "reasoning": "The DataFrame has no 'firstName' column based on prior usage of 'name'; accessing df.firstName will raise an attribute/column error.",
+    "detection": true
+  },
+  {
+    "reasoning": "DataFrame has columns like 'name' used earlier; 'firstName' likely does not exist, and Vaex string accessor via .str on a non-existent column will raise an error.",
+    "detection": true
+  },
+  {
+    "reasoning": "df has no column 'firstName'; accessing df.firstName will fail with an attribute/column error in vaex.",
+    "detection": true
+  },
+  {
+    "reasoning": "The vaex DataFrame likely doesn't have a 'firstName' column (previous cells reference 'name'); accessing df.firstName will raise an AttributeError. Additionally, vaex string operations use df.name.str.lower(), not attribute-style for non-existent columns.",
+    "detection": true
+  }
+]

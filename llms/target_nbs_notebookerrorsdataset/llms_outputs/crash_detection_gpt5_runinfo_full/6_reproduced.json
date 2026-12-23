@@ -1,0 +1,22 @@
+[
+  {
+    "reasoning": "AbstractSplitGenerator is an abstract class with abstract methods, so instantiation will raise a TypeError.",
+    "detection": true
+  },
+  {
+    "reasoning": "AbstractSplitGenerator is an abstract class with unimplemented abstract methods, so instantiation will raise a TypeError.",
+    "detection": true
+  },
+  {
+    "reasoning": "AbstractSplitGenerator is an abstract class with unimplemented abstract methods; instantiating it will raise a TypeError.",
+    "detection": true
+  },
+  {
+    "reasoning": "AbstractSplitGenerator is an abstract class with abstract methods, so instantiating it raises TypeError: Can't instantiate abstract class with abstract methods.",
+    "detection": true
+  },
+  {
+    "reasoning": "AbstractSplitGenerator is an abstract class (ABC) with unimplemented abstract methods, so instantiating it raises TypeError.",
+    "detection": true
+  }
+]

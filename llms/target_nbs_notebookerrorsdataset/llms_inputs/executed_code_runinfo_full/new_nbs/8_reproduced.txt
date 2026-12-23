@@ -1,0 +1,147 @@
+# Executed Cells:
+## Cell 1:
+
+pip install lifelines
+
+## Cell 2:
+
+%matplotlib inline
+%config InlineBackend.figure_format = 'retina'
+
+import numpy as np
+import matplotlib
+from matplotlib import pyplot as plt
+import pandas as pd
+from datetime import date, datetime
+from lifelines import KaplanMeierFitter, CoxPHFitter, NelsonAalenFitter
+
+matplotlib.rcParams['figure.figsize'] = (12.0, 6.0)
+plt.style.use('seaborn-deep')
+
+## Cell 3:
+
+raw_df = pd.read_csv("https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv",
+                    na_values=['Still in office', '#VALUE!']
+                    )
+TODAY = datetime.today().date()
+
+INAUG_DATES = {
+    'Trump': date(2017, 1, 20),
+    'Obama': date(2009, 1, 20),
+    'Bush 43': date(2001, 1, 20),
+    'Clinton': date(1993, 1, 20),
+    'Bush 41': date(1989, 1, 20),
+    'Reagan': date(1981, 1, 20),
+    'Carter': date(1977, 1, 20)
+}
+
+presidential_terms = pd.DataFrame(list(INAUG_DATES.items()))
+presidential_terms.columns = ['president', 'president_start_date']
+presidential_terms['president_end_date'] = presidential_terms['president_start_date'].shift(1).fillna(TODAY)
+presidential_terms
+
+# Current relevent runtime information:
+{'TODAY': {'execution_cell_source': {'cellno': 2, 'lineno': 4},
+           'type': "<class 'datetime.date'>"},
+ '__method__pd_to_datetime': {'type': "<class 'function'>"},
+ 'pd': {'type': "<class 'module'>"},
+ 'raw_df': {'execution_cell_source': {'cellno': 2, 'lineno': 1},
+            'has_nan': True,
+            'per_column': {'Unnamed: 8': {'dtype': 'float64',
+                                          'num_unique': 0,
+                                          'type': 'continuous',
+                                          'value_range': (nan, nan)},
+                           'Unnamed: 9': {'dtype': 'float64',
+                                          'num_unique': 0,
+                                          'type': 'continuous',
+                                          'value_range': (nan, nan)},
+                           'appointee': {'dtype': 'object',
+                                         'example_values': ['Al Gore',
+                                                            'James Sanders',
+                                                            'Harold Brown',
+                                                            'James Baker',
+                                                            'Tom Price'],
+                                         'num_unique': 332,
+                                         'type': 'categorical'},
+                           'departure_day': {'dtype': 'float64',
+                                             'num_unique': 177,
+                                             'type': 'continuous',
+                                             'value_range': (137.0, 3013.0)},
+                           'end_date': {'dtype': 'object',
+                                        'example_values': ['6/6/03',
+                                                           '3/1/91',
+                                                           '6/5/08',
+                                                           '11/5/82',
+                                                           '1/22/09'],
+                                        'num_unique': 205,
+                                        'type': 'categorical'},
+                           'gender': {'dtype': 'object',
+                                      'num_unique': 2,
+                                      'type': 'categorical',
+                                      'unique_values': ['Male', 'Female']},
+                           'length': {'dtype': 'object',
+                                      'example_values': ['231',
+                                                         '1653',
+                                                         '957',
+                                                         '522',
+                                                         '358'],
+                                      'num_unique': 296,
+                                      'type': 'categorical'},
+                           'position': {'dtype': 'object',
+                                        'example_values': ['CEA Chair',
+                                                           'Secretary of the '
+                                                           'Tre...',
+                                                           'Secretary of '
+                                                           'Health,...',
+                                                           'Secretary of '
+                                                           'Energy',
+                                                           'OSTP Director'],
+                                        'num_unique': 30,
+                                        'type': 'categorical'},
+                           'president': {'dtype': 'object',
+                                         'example_values': ['Carter',
+                                                            'Biden',
+                                                            'Trump',
+                                                            'Clinton',
+                                                            'Reagan'],
+                                         'num_unique': 8,
+                                         'type': 'categorical'},
+                           'start_date': {'dtype': 'object',
+                                          'example_values': ['3/20/89',
+                                                             '1/20/93',
+                                                             '2/27/81',
+                                                             '8/18/98',
+                                                             '3/12/21'],
+                                          'num_unique': 297,
+                                          'type': 'categorical'}},
+            'shape': (379, 10),
+            'type': 'pandas.core.frame.DataFrame'}}
+# Target Cell:
+
+def fill_end(series):
+    end, president = series
+    if pd.notnull(end) and end.endswith('admin'):
+        next_pres ,_ = end.split(' ')
+        if next_pres == 'Bush':
+            next_pres = next_pres + ' 43' if president == 'Clinton' else next_pres + ' 41'
+        return INAUG_DATES[next_pres].strftime('%m/%d/%y')
+    else:
+        return end
+
+def fill_start(series):
+    end, president = series
+    if pd.notnull(end) and end.endswith('admin'):
+        prev_pres ,_ = end.split(' ')
+        if prev_pres == 'Bush':
+            prev_pres = prev_pres + ' 43' if president == 'Obama' else prev_pres + ' 41'
+        return INAUG_DATES[president].strftime('%m/%d/%y')
+    else:
+        return end
+
+
+raw_df['end'] = raw_df[['end', 'president']].apply(fill_end, axis=1)
+raw_df['start'] = raw_df[['start', 'president']].apply(fill_start, axis=1)
+
+raw_df['end'] = pd.to_datetime(raw_df['end']).dt.date
+raw_df['end'] = raw_df['end'].fillna(TODAY)
+raw_df['start'] = pd.to_datetime(raw_df['start']).dt.date

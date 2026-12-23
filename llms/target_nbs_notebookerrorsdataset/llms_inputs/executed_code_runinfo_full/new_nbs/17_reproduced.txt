@@ -1,0 +1,46 @@
+# Executed Cells:
+## Cell 1:
+
+
+test = "Hello World"
+
+
+## Cell 2:
+
+print ("test: " + test)
+
+## Cell 3:
+
+
+
+import math
+
+def basic_sigmoid(x):
+    """
+    Compute sigmoid of x.
+
+    Arguments:
+    x -- A scalar
+
+    Return:
+    s -- sigmoid(x)
+    """
+
+
+    s = 1/(1+math.exp(-x))
+
+
+    return s
+
+## Cell 4:
+
+basic_sigmoid(3)
+
+# Current relevent runtime information:
+{'basic_sigmoid': {'execution_cell_source': {'cellno': 2, 'lineno': 5},
+                   'type': "<class 'function'>"}}
+# Target Cell:
+
+
+x = [1, 2, 3]
+basic_sigmoid(x)

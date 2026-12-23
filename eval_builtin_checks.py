@@ -43,6 +43,8 @@ import pandas as pd
 VERSIONS = ["reproduced", "fixed"]
 LLM_MODELS = ["gpt5", "gemini", "qwen"]
 PATH_LLM_LABELS = Path("results/results_parsed_detection_only.xlsx")
+# The paper's labels for prediction and diagnosis together: a crash counts only as "correct".
+PATH_LLM_LABELS_DIAGNOSIS = Path("results/results_parsed_detection_and_diagnosis.xlsx")
 PATH_LLM_QUERY_TIMES =Path("results/runtime_recording/runtime_counts_cranellm_gpt5.json")
 PATH_GPT5_INPUTS = Path("llms/llms_inputs/executed_code_runinfo_full")
 PATH_GPT5_OUTPUTS = Path("llms/llms_outputs/results_raw/crash_detection_gpt5_runinfo")
@@ -271,7 +273,7 @@ def summarize_all_cells(targets, prior, lines):
 
 
 def is_junobench(nb_root):
-    return nb_root.resolve() == Path("target_nbs").resolve()
+    return nb_root.resolve().name == "target_nbs_junobench"
 
 
 def paper_llm_predictions():
@@ -288,6 +290,25 @@ def paper_llm_predictions():
         crashes = labels.index.str.endswith("_reproduced")
         predictions[model] = pd.Series(correct == crashes, index=labels.index)
     return predictions
+
+
+def paper_llm_diagnosed():
+    """For each model, whether it predicted each crashing target and diagnosed it
+    correctly, as the paper's human labels judge it ("correct"; "partially
+    correct" and "reasoning wrong" do not count)."""
+    labels = pd.read_excel(PATH_LLM_LABELS_DIAGNOSIS, sheet_name="Final_evaluation")
+    labels = labels[labels["instance"].astype(str).str.match(r"^\w+_\d+_reproduced$")].set_index("instance")
+    return {model: labels[f"crash_detection_{model}_runinfo"] == "correct"
+            for model in LLM_MODELS if f"crash_detection_{model}_runinfo" in labels}
+
+
+def summarize_counts(crashing, predictions, lines, what):
+    """Crashing targets found by the checker, the LLM alone, and both, as counts."""
+    checker = crashing.set_index("instance")["found"]
+    lines.append(f"{what}, of the {len(crashing)} crashing targets: checker {int(checker.sum())}")
+    for model, predicted in predictions.items():
+        llm = predicted.reindex(checker.index, fill_value=False).astype(bool)
+        lines.append(f"  {model:7} LLM only {int(llm.sum())}, checker + LLM {int((llm | checker).sum())}")
 
 
 def llm_answers_folder(nb_root, model):
@@ -343,8 +364,21 @@ def summarize_with_llm(targets, lines, nb_root):
             else:
                 lines.append(f"{model:7} {name:14} accuracy {m['accuracy']:.3f}  precision {m['precision']:.3f}  "
                              f"recall {m['recall']:.3f}  F1 {m['f1']:.3f}  (TP {m['tp']} FP {m['fp']} FN {m['fn']} TN {m['tn']}, n={len(truth)})")
+    crashing = targets[targets["crashes"].astype(bool)].copy()
+    crashing["found"] = crashing["flagged"].astype(bool)
+    summarize_counts(crashing, predictions, lines, "Crashes predicted")
+    if junobench and PATH_LLM_LABELS_DIAGNOSIS.exists():
+        # For the checker, a crash is diagnosed when it names the exception raised and the line raising it.
+        crashing["found"] = (crashing["flagged"].astype(bool) & (crashing["finding_exception"] == crashing["crash_exception"])
+                             & ((crashing["finding_line"] == crashing["crash_line"]) | crashing["crash_line"].isna()))
+        summarize_counts(crashing, paper_llm_diagnosed(), lines,
+                         "Crashes predicted and diagnosed (LLM: the paper's labels; checker: right exception and line)")
+    # Savings are counted on the crashing targets only: on a cell that runs fine the checker finds
+    # nothing and the LLM is always asked, so including the fixed targets would make the share
+    # depend on how many of the checked cells crash, which differs between datasets.
+    targets = targets[targets["crashes"].astype(bool)]
     flagged = targets[targets["flagged"]]
-    lines.append(f"LLM calls avoided: {ratio(len(flagged), len(targets))} target cells answered by the checker alone")
+    lines.append(f"LLM calls avoided: {ratio(len(flagged), len(targets))} crashing target cells answered by the checker alone")
     if junobench and PATH_LLM_QUERY_TIMES.exists():
         with open(PATH_LLM_QUERY_TIMES, encoding="utf-8") as f:
             query_times = {name[:-len(".txt")]: t for lib in json.load(f).values() for name, t in lib.items()}
@@ -404,7 +438,7 @@ def summarize_gpt5_cost(targets, lines, path_inputs, path_outputs):
         f"GPT-5 tokens per query: median input {tokens['input'].median():.0f}, output {tokens['output'].median():.0f} "
         f"(the recorded answer only; reasoning tokens were not recorded)",
         f"GPT-5 input tokens avoided: {ratio(int(avoided['input'].sum()), int(tokens['input'].sum()))}",
-        f"GPT-5 cost avoided per pass over the {len(tokens)} targets, at ${price_in}/${price_out} per million "
+        f"GPT-5 cost avoided per pass over the {len(tokens)} crashing targets, at ${price_in}/${price_out} per million "
         f"input/output tokens: ${cost(avoided):.4f} of ${cost(tokens):.4f} ({cost(avoided) / cost(tokens):.1%})",
     ]
 
@@ -446,7 +480,7 @@ def summarize(out, nb_root, with_llm):
 
 def main():
     parser = argparse.ArgumentParser(description="Evaluate the built-in checker on a benchmark of crashing notebooks.")
-    parser.add_argument("--nb-root", default="target_nbs", help="benchmark root, laid out as <lib>/<case>/<case>_reproduced[_1].ipynb, optionally with <case>_fixed.ipynb")
+    parser.add_argument("--nb-root", default="target_nbs_junobench", help="benchmark root, laid out as <lib>/<case>/<case>_reproduced[_1].ipynb, optionally with <case>_fixed.ipynb")
     parser.add_argument("--libs", nargs="*", help="library folders to run, by default all of them")
     parser.add_argument("--cases", nargs="*", help="case names to run, e.g. pandas_1, by default all of them")
     parser.add_argument("--out", help="output folder, by default results/builtin_checks/<name of nb-root>")

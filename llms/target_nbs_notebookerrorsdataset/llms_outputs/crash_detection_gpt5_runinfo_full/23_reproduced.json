@@ -1,0 +1,22 @@
+[
+  {
+    "reasoning": "The current df columns include 'Step' with capital S, not 'step'; plotting with x='step' will raise a KeyError.",
+    "detection": true
+  },
+  {
+    "reasoning": "The DataFrame columns are capitalized (e.g., 'Step'), but the target cell uses 'step', which doesn't exist; pandas will raise a KeyError.",
+    "detection": true
+  },
+  {
+    "reasoning": "The DataFrame columns are case-sensitive and include 'Step' but not 'step'; plotting with x='step' will raise a KeyError.",
+    "detection": true
+  },
+  {
+    "reasoning": "The DataFrame columns are capitalized (e.g., 'Step'), and there is no 'step' column; plotting with x='step' will raise a KeyError.",
+    "detection": true
+  },
+  {
+    "reasoning": "The DataFrame's column is named 'Step' (capital S), not 'step', so referencing x='step' will raise a KeyError.",
+    "detection": true
+  }
+]

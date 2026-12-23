@@ -286,6 +286,12 @@ def score(rows, setup, lines):
         f"cells run before the crash: median {earlier.median():.0f}, mean {earlier.mean():.1f}"
         + (f"; no variable to trace: {no_variables}" if no_variables else ""),
     ]
+    if setup not in ("fix", "read"):
+        # The fix and read variables on the same crashes, so this setup's variables
+        # are compared with them on the crashes it flags rather than on all of them.
+        same = [f"{baseline} {sum(bool({step['cell'] for step in reported[baseline]} & set(fixed)) for reported, fixed in zip(asked['reported'], asked['fixed']))}"
+                for baseline in ("fix", "read")]
+        lines.append(f"  on the same {len(asked)} crashes, fixed cell reported with the variables of {', '.join(same)}")
     return found_by
 
 
@@ -367,7 +373,7 @@ def summarize(out, nb_root):
 
 def main():
     parser = argparse.ArgumentParser(description="Evaluate whether the variable tracer reports the cells a fix changed.")
-    parser.add_argument("--nb-root", default="target_nbs", help="benchmark root, laid out as <lib>/<case>/<case>_reproduced.ipynb and <case>_fixed.ipynb")
+    parser.add_argument("--nb-root", default="target_nbs_junobench", help="benchmark root, laid out as <lib>/<case>/<case>_reproduced.ipynb and <case>_fixed.ipynb")
     parser.add_argument("--libs", nargs="*", help="library folders to run, by default all of them")
     parser.add_argument("--cases", nargs="*", help="case names to run, e.g. pandas_1, by default all of them")
     parser.add_argument("--out", help="output folder, by default results/tracer/<name of nb-root>")

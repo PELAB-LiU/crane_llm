@@ -1,0 +1,22 @@
+[
+  {
+    "reasoning": "basic_sigmoid uses math.exp on input x, which expects a real number. Passing a list [1,2,3] will cause a TypeError.",
+    "detection": true
+  },
+  {
+    "reasoning": "basic_sigmoid uses math.exp, which expects a real number; passing a list will raise a TypeError. Execution will crash.",
+    "detection": true
+  },
+  {
+    "reasoning": "basic_sigmoid uses math.exp which expects a real number, but x is a list; math.exp(-x) will raise a TypeError. Therefore the cell will crash.",
+    "detection": true
+  },
+  {
+    "reasoning": "basic_sigmoid uses math.exp which expects a real number; passing a list x will raise a TypeError. Therefore, executing the cell will crash.",
+    "detection": true
+  },
+  {
+    "reasoning": "basic_sigmoid uses math.exp which expects a real number; passing a list will cause a TypeError when trying to negate or in exp().",
+    "detection": true
+  }
+]

@@ -1,0 +1,126 @@
+# Executed Cells:
+## Cell 1:
+
+import pandas as pd
+import numpy as np
+
+df = pd.DataFrame({
+    'col-1': ['Item-1', 'Item-2', 'Item-3', 'Item-4'],
+    'col-2': ['Gold', 'Bronze', 'Gold', 'Silver'],
+    'col-3': [1, 2, np.nan, 4]
+})
+
+## Cell 2:
+
+print(df)
+
+## Cell 3:
+
+data = {'Name':['Tom', 'Jack', 'Steve', 'Ricky'], 'Age':[28,34,29,42]}
+df = pd.DataFrame(data)
+print(df)
+
+## Cell 4:
+
+
+
+data = {'Name':['Tom', 'Jack', 'Steve', 'Ricky'], 'Age':[28,34,29,42]}
+df = pd.DataFrame(data, index=['I-1', 'I-2', 'I-3', 'I-4'])
+print(df)
+
+## Cell 5:
+
+import pandas as pd
+import numpy as np
+
+
+dict = {'Name':pd.Series(['Tom', 'Jack', 'Steve', 'Ricky', 'Vin', 'James', 'Smith']),
+       'Age':pd.Series([25,26,25,35,23,33,31]),
+       'Rating':pd.Series([4.23,4.1,3.4,5,2.9,4.7,3.1])}
+
+df = pd.DataFrame(dict)
+print(df)
+
+## Cell 6:
+
+
+
+print(df.T)
+
+## Cell 7:
+
+
+
+print(df.axes)
+
+## Cell 8:
+
+
+
+print(df.dtypes)
+
+## Cell 9:
+
+
+
+print(df.shape)
+
+## Cell 10:
+
+
+
+print(df.values)
+
+## Cell 11:
+
+
+
+print(df.head())
+
+print('*'*50)
+
+print(df.head(2))
+
+## Cell 12:
+
+
+
+print(df.tail())
+
+print('*'*50)
+
+print(df.tail(2))
+
+## Cell 13:
+
+
+
+print(df.sum())
+
+# Current relevent runtime information:
+{'__method__df_sum': {'type': "<class 'method'>"},
+ 'df': {'execution_cell_source': {'cellno': 5, 'lineno': 9},
+        'has_nan': False,
+        'per_column': {'Age': {'dtype': 'int64',
+                               'num_unique': 6,
+                               'type': 'categorical_numeric',
+                               'value_range': (23, 35)},
+                       'Name': {'dtype': 'object',
+                                'example_values': ['Jack',
+                                                   'Vin',
+                                                   'James',
+                                                   'Tom',
+                                                   'Smith'],
+                                'num_unique': 7,
+                                'type': 'categorical'},
+                       'Rating': {'dtype': 'float64',
+                                  'num_unique': 7,
+                                  'type': 'continuous',
+                                  'value_range': (2.9, 5.0)}},
+        'shape': (7, 3),
+        'type': 'pandas.core.frame.DataFrame'}}
+# Target Cell:
+
+
+
+print(df.sum(1))

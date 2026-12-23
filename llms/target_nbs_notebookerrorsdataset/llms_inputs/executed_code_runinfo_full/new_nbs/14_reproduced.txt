@@ -1,0 +1,172 @@
+# Executed Cells:
+## Cell 1:
+
+from numpy.random import seed
+from numpy.random import randn
+from numpy import mean
+from numpy import std
+import seaborn as sns
+
+seed(1)
+
+data = 5 * randn(100) + 50
+
+print('mean=%.3f stdv=%.3f' % (mean(data), std(data)))
+
+## Cell 2:
+
+
+from numpy.random import seed
+from numpy.random import randn
+from matplotlib import pyplot
+
+seed(1)
+
+data = 5 * randn(100) + 50
+
+pyplot.hist(data)
+pyplot.show()
+
+## Cell 3:
+
+from statsmodels.graphics.gofplots import qqplot
+from matplotlib import pyplot
+
+seed(1)
+
+data = 5 * randn(100) + 50
+
+qqplot(data, line='s')
+pyplot.show()
+
+## Cell 4:
+
+
+seed(1)
+from scipy.stats import shapiro
+
+data = 5 * randn(100) + 50
+
+stat, p = shapiro(data)
+print('Statistics=%.3f, p=%.3f' % (stat, p))
+
+alpha = 0.05
+if p > alpha:
+	print('Sample looks Gaussian (fail to reject H0)')
+else:
+	print('Sample does not look Gaussian (reject H0)')
+
+## Cell 5:
+
+data = [0.873, 2.817, 0.121, -0.945, -1.45, 0.360, -1.478, -1.637, -1.869]
+stat, p= shapiro(data)
+print("Stat=%.3f, p=%.3f" % (stat, p))
+if p> 0.05:
+    print('Probablity Gaussion normal')
+else:
+    print('Probablity not Gaussion not normal')
+
+## Cell 6:
+
+import seaborn as sns
+
+df = sns.load_dataset('titanic')
+sns.boxplot(df['age'])
+
+## Cell 7:
+
+df['age'].hist()
+
+## Cell 8:
+
+
+stat, p= shapiro(df['age'])
+print("Stat=%.3f, p=%.3f" % (stat, p))
+if p> 0.05:
+    print('Probablity Gaussion normal')
+else:
+    print('Probablity not Gaussion not normal')
+
+
+## Cell 9:
+
+df= df.dropna()
+print("Stat=%.3f, p=%.3f" % (stat, p))
+if p> 0.05:
+    print('Probablity Gaussion normal')
+else:
+    print('Probablity not Gaussion not normal')
+
+
+# Current relevent runtime information:
+{'__method__sns_boxplot': {'type': "<class 'function'>"},
+ 'df': {'execution_cell_source': {'cellno': 8, 'lineno': 1},
+        'has_nan': False,
+        'per_column': {'adult_male': {'dtype': 'bool',
+                                      'num_unique': 2,
+                                      'type': 'binary',
+                                      'value_range': (False, True)},
+                       'age': {'dtype': 'float64',
+                               'num_unique': 63,
+                               'type': 'continuous',
+                               'value_range': (0.92, 80.0)},
+                       'alive': {'dtype': 'object',
+                                 'num_unique': 2,
+                                 'type': 'categorical',
+                                 'unique_values': ['yes', 'no']},
+                       'alone': {'dtype': 'bool',
+                                 'num_unique': 2,
+                                 'type': 'binary',
+                                 'value_range': (False, True)},
+                       'class': {'dtype': 'category',
+                                 'num_unique': 3,
+                                 'type': 'categorical',
+                                 'unique_values': ['First', 'Third', 'Second']},
+                       'deck': {'dtype': 'category',
+                                'example_values': ['F', 'B', 'C', 'D', 'A'],
+                                'num_unique': 7,
+                                'type': 'categorical'},
+                       'embark_town': {'dtype': 'object',
+                                       'num_unique': 3,
+                                       'type': 'categorical',
+                                       'unique_values': ['Cherbourg',
+                                                         'Southampton',
+                                                         'Queenstown']},
+                       'embarked': {'dtype': 'object',
+                                    'num_unique': 3,
+                                    'type': 'categorical',
+                                    'unique_values': ['C', 'S', 'Q']},
+                       'fare': {'dtype': 'float64',
+                                'num_unique': 93,
+                                'type': 'continuous',
+                                'value_range': (0.0, 512.3292)},
+                       'parch': {'dtype': 'int64',
+                                 'num_unique': 4,
+                                 'type': 'categorical_numeric',
+                                 'value_range': (0, 4)},
+                       'pclass': {'dtype': 'int64',
+                                  'num_unique': 3,
+                                  'type': 'categorical_numeric',
+                                  'value_range': (1, 3)},
+                       'sex': {'dtype': 'object',
+                               'num_unique': 2,
+                               'type': 'categorical',
+                               'unique_values': ['female', 'male']},
+                       'sibsp': {'dtype': 'int64',
+                                 'num_unique': 4,
+                                 'type': 'categorical_numeric',
+                                 'value_range': (0, 3)},
+                       'survived': {'dtype': 'int64',
+                                    'num_unique': 2,
+                                    'type': 'binary',
+                                    'value_range': (0, 1)},
+                       'who': {'dtype': 'object',
+                               'num_unique': 3,
+                               'type': 'categorical',
+                               'unique_values': ['woman', 'man', 'child']}},
+        'shape': (182, 15),
+        'type': 'pandas.core.frame.DataFrame'},
+ 'sns': {'type': "<class 'module'>"}}
+# Target Cell:
+
+sns.boxplot(df['age'])

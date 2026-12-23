@@ -1,0 +1,22 @@
+[
+  {
+    "reasoning": "content_list is a list of 983 BeautifulSoup Tag objects; pandas can construct a DataFrame from a list, typically creating a single column of objects without error.",
+    "detection": false
+  },
+  {
+    "reasoning": "content_list is a list of BeautifulSoup Tag objects; pandas can construct a DataFrame with one column from a list of arbitrary objects without error.",
+    "detection": false
+  },
+  {
+    "reasoning": "content_list is a list of 983 BeautifulSoup span elements; pandas can construct a DataFrame from a list of objects without error, producing a single column.",
+    "detection": false
+  },
+  {
+    "reasoning": "content_list is a list of 983 BeautifulSoup span elements, which pandas can coerce into a DataFrame with one column of objects. No undefined variables or type mismatches are present.",
+    "detection": false
+  },
+  {
+    "reasoning": "content_list is a list of 983 BeautifulSoup <span> elements; pandas can construct a DataFrame from a list of objects, typically creating a single column. No undefined variables or incompatible types are present.",
+    "detection": false
+  }
+]

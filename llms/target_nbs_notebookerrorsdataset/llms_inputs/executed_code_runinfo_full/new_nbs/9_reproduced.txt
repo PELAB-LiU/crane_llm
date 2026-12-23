@@ -1,0 +1,51 @@
+# Executed Cells:
+## Cell 1:
+
+%matplotlib inline
+import matplotlib.pyplot as plt
+import numpy as np
+
+## Cell 2:
+
+from astropy import units as u
+
+## Cell 3:
+
+distance = 1. * u.lightyear
+distance
+
+## Cell 4:
+
+distance.to('pc')
+
+## Cell 5:
+
+time_interval = u.Quantity('1 yr')
+time_interval
+
+## Cell 6:
+
+time_interval.to('day')
+
+# Current relevent runtime information:
+{'distance': {'dtype': 'float64',
+              'execution_cell_source': {'cellno': 2, 'lineno': 1},
+              'has_nan': False,
+              'shape': (),
+              'type': 'astropy.units.quantity.Quantity',
+              'value_info': {'num_unique': 1,
+                             'unique_values': [<Quantity 1. lyr>],
+                             'value_type': 'categorical or object'},
+              'value_range': (<Quantity 1. lyr>, <Quantity 1. lyr>)},
+ 'time_interval': {'dtype': 'float64',
+                   'execution_cell_source': {'cellno': 4, 'lineno': 1},
+                   'has_nan': False,
+                   'shape': (),
+                   'type': 'astropy.units.quantity.Quantity',
+                   'value_info': {'num_unique': 1,
+                                  'unique_values': [<Quantity 1. yr>],
+                                  'value_type': 'categorical or object'},
+                   'value_range': (<Quantity 1. yr>, <Quantity 1. yr>)}}
+# Target Cell:
+
+distance + time_interval
