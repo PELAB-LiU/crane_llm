@@ -1076,16 +1076,17 @@ def test_check_answers_without_calling_the_model():
     assert result.verdict.variables == ["df"]
     assert result.prompt == "" and result.response == ""
 
-    # With runtime information switched off, the checks, which read the live
-    # kernel state, must not run either.
-    extension.assistant.call_llm = lambda prompt, **_: '{"prediction": false}'
+    # Runtime information only shapes the prompt, so with it switched off
+    # the checker still runs and answers.
     result = extension.assistant.run(shell=FakeShell({"df": None}), include_runinfo=False)
-    assert result.verdict.source == "model"
+    assert result.verdict.certain and result.verdict.source == "check"
 
 
 @_with_api_key
 def test_progress_says_the_checker_found_nothing():
     """When the checker finds nothing, the steps say so before the model is asked."""
+
+    from crane_llm.nb_extension.texts import text
 
     extension = CraneNotebookExtension()
     extension.assistant.call_llm = lambda prompt, **_: '{"prediction": false}'
@@ -1106,11 +1107,13 @@ def test_progress_says_the_checker_found_nothing():
 
     seen, verdict = stages("x = 1", {})
     assert seen == ["checking", "no-finding", "building", "waiting"], seen
-    assert verdict.checks_ran and not verdict.certain
+    assert not verdict.code_only and not verdict.certain
+    assert verdict.note == text("verdict.note_model_after_check")
 
     seen, verdict = stages("x = 1", {}, include_runinfo=False)
-    assert seen == ["building", "waiting"], seen
-    assert not verdict.checks_ran
+    assert seen == ["checking", "no-finding", "building", "waiting"], seen
+    assert verdict.code_only
+    assert verdict.note == text("verdict.note_model_code_only")
 
 
 def test_llm_switched_off_runs_only_the_checker():
@@ -1142,8 +1145,7 @@ def test_llm_switched_off_runs_only_the_checker():
     assert verdict.tone == "none" and verdict.source == "check" and not verdict.certain, verdict
     assert seen == ["checking"] and result.prompt == "" and result.origins == []
 
-    # The checker still runs with runtime information off, since nothing is
-    # sent anywhere and there is no code-only comparison to protect.
+    # The checker also runs with runtime information off.
     seen, result = judge("df.head()", {"df": None}, include_runinfo=False)
     assert result.verdict.certain
 

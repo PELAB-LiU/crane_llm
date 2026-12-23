@@ -197,16 +197,12 @@ class CraneNotebookAssistant:
 
         report = progress or (lambda stage, prompt, model: None)
 
-        # The checks read the live kernel state, which is runtime information.
-        # With it switched off the model must see the code alone, as in the
-        # comparison the approach is built against. Without the model, that
-        # comparison does not arise, and the checker is all there is.
-        finding = None
-        if include_runinfo or not use_llm:
-            report(STAGE_CHECKING, "", "")
-            finding = self.check(shell)
-            if finding is None and use_llm:
-                report(STAGE_NO_FINDING, "", "")
+        # The checker always runs first. It sends nothing anywhere, so the
+        # runtime-information switch only decides what goes into the prompt.
+        report(STAGE_CHECKING, "", "")
+        finding = self.check(shell)
+        if finding is None and use_llm:
+            report(STAGE_NO_FINDING, "", "")
 
         if finding is not None:
             prompt, response = "", ""
@@ -236,7 +232,7 @@ class CraneNotebookAssistant:
                     raise
                 raise rejected from exc
             verdict = self.read_response(response, shell=shell, model=resolved.model)
-            verdict.checks_ran = include_runinfo
+            verdict.code_only = not include_runinfo
         return AssistantResult(
             prompt=prompt,
             response=response,

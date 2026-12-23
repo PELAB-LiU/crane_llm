@@ -193,7 +193,7 @@ CRANE-LLM records the order cells actually ran in from the moment the kernel sta
 In JupyterLab, the switches are in a panel that opens when you hover over the toolbar button, in the sidebar, and in the command palette. They are remembered across sessions. With the cell magic, a flag applies only to that one check, and flags combine: `%%crane_llm gpt-5.4-mini --no-runinfo`.
 
 - **Use the LLM.** Turned off, only the built-in checks run. Nothing is sent to any model and no API key is needed.
-- **Include runtime information.** Turned off, the model predicts from the code alone, and the built-in checks are skipped too, since they read the kernel state. Turning it off is also worth trying when a prompt is too large.
+- **Include runtime information.** Turned off, the model predicts from the code alone. The built-in checks still run first, since they send nothing anywhere. Turning it off is also worth trying when a prompt is too large.
 
 ### Scan limit
 

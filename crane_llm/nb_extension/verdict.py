@@ -33,9 +33,9 @@ class Verdict:
     rule: str = ""
     exception: str = ""
     line: Optional[int] = None
-    # For a model verdict: whether the built-in checks ran first and found
-    # nothing. False when runtime information was switched off.
-    checks_ran: bool = False
+    # For a model verdict: whether the prompt held the code alone, without
+    # runtime information.
+    code_only: bool = False
 
     @property
     def certain(self) -> bool:
@@ -63,9 +63,9 @@ class Verdict:
             return text("verdict.note_check")
         if self.source == SOURCE_CHECK:
             return text("verdict.note_check_only")
-        if self.checks_ran:
-            return text("verdict.note_model_after_check")
-        return text("verdict.note_model_code_only")
+        if self.code_only:
+            return text("verdict.note_model_code_only")
+        return text("verdict.note_model_after_check")
 
     def to_json(self) -> Dict[str, Any]:
         data = asdict(self)
